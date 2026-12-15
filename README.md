@@ -72,7 +72,7 @@ The JS heap and the ArrayBuffers the grid adds while it mounts, plus all of the 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="results/latest/charts/sort-1m-dark.svg">
-  <img src="results/latest/charts/sort-1m-light.svg" width="760" alt="Sorting 1,000,000 rows: click to sorted rows painted (lower is better). String column, ascending: TanStack Table 4,117 ms, AG Grid 4,642 ms, PrimeVue DataTable 10,537 ms, Element Plus Table V2 1,002 ms, Infinite Table 1,553 ms; String column, descending: TanStack Table 4,156 ms, AG Grid 4,516 ms, PrimeVue DataTable 10,577 ms, Element Plus Table V2 1,070 ms, Infinite Table 665 ms; Number column, ascending: TanStack Table 3,357 ms, AG Grid 3,990 ms, PrimeVue DataTable 8,715 ms, Element Plus Table V2 646 ms, Infinite Table 580 ms; Number column, descending: TanStack Table 3,354 ms, AG Grid 3,900 ms, PrimeVue DataTable 8,953 ms, Element Plus Table V2 699 ms, Infinite Table 556 ms.">
+  <img src="results/latest/charts/sort-1m-light.svg" width="760" alt="Sorting 1,000,000 rows: click to rows painted (lower is better). String column, ascending: TanStack Table 4,117 ms, AG Grid 4,642 ms, PrimeVue DataTable 10,537 ms, Element Plus Table V2 1,002 ms, Infinite Table 1,553 ms; String column, descending: TanStack Table 4,156 ms, AG Grid 4,516 ms, PrimeVue DataTable 10,577 ms, Element Plus Table V2 1,070 ms, Infinite Table 665 ms; Number column, ascending: TanStack Table 3,357 ms, AG Grid 3,990 ms, PrimeVue DataTable 8,715 ms, Element Plus Table V2 646 ms, Infinite Table 580 ms; Number column, descending: TanStack Table 3,354 ms, AG Grid 3,900 ms, PrimeVue DataTable 8,953 ms, Element Plus Table V2 699 ms, Infinite Table 556 ms.">
 </picture>
 
 The string column is lowercase a-z text, sorted in an `en-US` browser. The grids do not compare strings the same way - see [String sorting](#string-sorting). Element Plus Table V2 does not sort: its bars are the page sorting the array and the table rendering it - see [Element Plus Table V2](#element-plus-table-v2-no-sorting-of-its-own).
@@ -164,73 +164,145 @@ Every metric of every scenario, with standard deviations and confidence interval
 
 Every set of versions measured so far, newest first, with a row for each grid. All the values are times in ms, except memory, in MB - lower is better. Memory is the JS heap + ArrayBuffers + WebAssembly memory - for the older runs, which measured only the JS heap, it is the JS heap. Runs measured on different machines can't be compared in absolute terms (hosted runners don't all have the same CPU) - compare how the grids relate within a run. The branch of a run has the code, the lockfile and the full results of that run.
 
-| Run | Grid | Mount 1M | Sort string 1M | Sort number 1M | Memory 1M | Vertical scroll work 1M | Horizontal scroll work 1M | Update sorted 1M | Feed lag sorted 1M |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-14<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-37.0.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-12.1.1) | TanStack Table 9.3.1 | 616 | 4,117 | 3,357 | 303 | 788 | 316 | 3,954 | 7,110 |
-|  | AG Grid 37.0.0 | 2,196 | 4,642 | 3,990 | 659 | 1,326 | 374 | 5,505 | 6,059 |
-|  | PrimeVue DataTable 4.5.5 | 900 | 10,537 | 8,715 | 21.7 | 3,165 | 27.4 | 8,592 | 13,236 |
-|  | Element Plus Table V2 2.14.9 | 50.7 | 1,002 | 646 | 2.78 | 1,978 | 929 | 698 | 817 |
-|  | Infinite Table 12.1.1 | 502 | 1,553 | 580 | 90.9 | 1,539 | 419 | 551 | 545 |
-| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-37.0.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-12.1.0) | TanStack Table 9.3.1 | 499 | 4,056 | 2,729 | 303 | 726 | 305 | 3,240 | 7,232 |
-|  | AG Grid 37.0.0 | 1,965 | 3,330 | 3,357 | 659 | 1,274 | 365 | 3,972 | 5,429 |
-|  | PrimeVue DataTable 4.5.5 | 719 | 8,098 | 6,498 | 21.7 | 3,036 | 17.3 | 6,379 | 10,376 |
-|  | Element Plus Table V2 2.14.9 | 41.8 | 887 | 542 | 2.78 | 2,059 | 869 | 520 | 722 |
-|  | Infinite Table 12.1.0 | 414 | 1,387 | 454 | 90.8 | 1,544 | 380 | 394 | 735 |
-| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-37.0.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-12.0.0) | TanStack Table 9.3.1 | 616 | 3,987 | 3,216 | 303 | 769 | 342 | 4,488 | 7,256 |
-|  | AG Grid 37.0.0 | 2,210 | 4,216 | 4,226 | 659 | 1,309 | 387 | 5,987 | 5,912 |
-|  | PrimeVue DataTable 4.5.5 | 869 | 10,093 | 8,468 | 21.7 | 3,239 | 36.8 | 9,752 | 13,223 |
-|  | Element Plus Table V2 2.14.9 | 46.4 | 985 | 618 | 2.78 | 1,929 | 973 | 747 | 952 |
-|  | Infinite Table 12.0.0 | 516 | 1,516 | 565 | 90.8 | 1,487 | 439 | 605 | 838 |
-| 2026-12-08<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-12.0.0) | TanStack Table 9.3.1 | 627 | 4,297 | 3,701 | 287 | 939 | 406 | 4,054 | 8,775 |
-|  | AG Grid 36.3.0 | 2,395 | 4,644 | 5,005 | 670 | 1,647 | 497 | 5,391 | 7,436 |
-|  | PrimeVue DataTable 4.5.5 | 891 | 10,519 | 9,892 | 21.6 | 3,186 | 55.8 | 8,810 | 14,371 |
-|  | Element Plus Table V2 2.14.9 | 48 | 1,010 | 726 | 2.77 | 2,213 | 1,072 | 681 | 1,034 |
-|  | Infinite Table 12.0.0 | 530 | 1,602 | 639 | 90.8 | 1,692 | 488 | 533 | 688 |
-| 2026-12-03<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-11.1.0) | TanStack Table 9.3.1 | 612 | 3,733 | 3,393 | 287 | 805 | 332 | 3,612 | 7,568 |
-|  | AG Grid 36.3.0 | 2,343 | 3,860 | 4,452 | 670 | 1,481 | 396 | 4,943 | 6,462 |
-|  | PrimeVue DataTable 4.5.5 | 847 | 9,539 | 8,699 | 21.6 | 3,113 | 36.8 | 8,219 | 13,158 |
-|  | Element Plus Table V2 2.14.9 | 47.6 | 904 | 612 | 2.77 | 1,961 | 944 | 636 | 835 |
-|  | Infinite Table 11.1.0 | 490 | 1,429 | 598 | 90.8 | 1,559 | 443 | 496 | 898 |
-| 2026-12-02<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-11.0.3) | TanStack Table 9.3.1 | 626 | 3,905 | 3,361 | 287 | 771 | 318 | 3,947 | 7,793 |
-|  | AG Grid 36.3.0 | 2,349 | 4,457 | 4,398 | 670 | 1,471 | 367 | 5,381 | 6,893 |
-|  | PrimeVue DataTable 4.5.5 | 878 | 10,086 | 8,847 | 21.6 | 3,301 | 32.8 | 8,485 | 13,960 |
-|  | Element Plus Table V2 2.14.9 | 49.2 | 957 | 618 | 2.77 | 1,982 | 957 | 684 | 978 |
-|  | Infinite Table 11.0.3 | 494 | 1,450 | 565 | 90.8 | 1,533 | 417 | 536 | 709 |
-| 2026-12-01<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-11.0.2) | TanStack Table 9.3.1 | 582 | 3,310 | 3,293 | 287 | 873 | 344 | 4,405 | 8,201 |
-|  | AG Grid 36.3.0 | 2,355 | 3,276 | 4,194 | 670 | 1,582 | 420 | 5,202 | 5,908 |
-|  | PrimeVue DataTable 4.5.5 | 839 | 7,876 | 7,555 | 21.6 | 3,114 | 16.2 | 8,660 | 11,975 |
-|  | Element Plus Table V2 2.14.9 | 46.7 | 850 | 611 | 2.77 | 2,067 | 876 | 671 | 1,102 |
-|  | Infinite Table 11.0.2 | 632 | 1,325 | 512 | 90.8 | 1,484 | 371 | 514 | 877 |
-| 2026-11-27<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-11.0.1) | TanStack Table 9.3.1 | 537 | 3,617 | 3,464 | 287 | 894 | 381 | 4,350 | 5,189 |
-|  | AG Grid 36.3.0 | 2,266 | 3,771 | 4,309 | 670 | 1,621 | 437 | 4,460 | 6,529 |
-|  | PrimeVue DataTable 4.5.5 | 782 | 8,898 | 8,094 | 21.6 | 3,071 | 36.1 | 7,065 | 13,358 |
-|  | Element Plus Table V2 2.14.9 | 44.7 | 904 | 651 | 2.77 | 2,051 | 981 | 608 | 956 |
-|  | Infinite Table 11.0.1 | 502 | 1,391 | 522 | 90.8 | 1,609 | 444 | 431 | 761 |
-| 2026-11-26<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.8_infinite-11.0.0) | TanStack Table 9.3.1 | 592 | 3,314 | 2,750 | 287 | 743 | 299 | 3,532 | 5,693 |
-|  | AG Grid 36.3.0 | 2,169 | 3,305 | 3,483 | 670 | 1,379 | 343 | 4,772 | 5,584 |
-|  | PrimeVue DataTable 4.5.5 | 830 | 8,862 | 7,834 | 21.6 | 3,172 | 27.7 | 7,958 | 12,257 |
-|  | Element Plus Table V2 2.14.8 | 48.8 | 801 | 551 | 2.77 | 1,881 | 902 | 622 | 1,190 |
-|  | Infinite Table 11.0.0 | 458 | 1,229 | 515 | 90.8 | 1,474 | 397 | 496 | 769 |
-| 2026-11-25<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.8_infinite-10.2.1) | TanStack Table 9.3.1 | 614 | 3,833 | 3,356 | 287 | 798 | 335 | 4,077 | 5,262 |
-|  | AG Grid 36.3.0 | 2,382 | 4,140 | 4,514 | 670 | 1,490 | 381 | 5,611 | 7,669 |
-|  | PrimeVue DataTable 4.5.5 | 891 | 9,962 | 8,885 | 21.6 | 3,186 | 29.2 | 8,962 | 15,156 |
-|  | Element Plus Table V2 2.14.8 | 48.6 | 934 | 626 | 2.77 | 2,088 | 887 | 671 | 1,228 |
-|  | Infinite Table 10.2.1 | 527 | 1,449 | 569 | 90.8 | 1,624 | 402 | 536 | 984 |
-| 2026-11-17<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.8_infinite-10.2.0) | TanStack Table 9.3.1 | 512 | 3,520 | 3,446 | 287 | 860 | 357 | – | – |
-|  | AG Grid 36.3.0 | 2,221 | 4,250 | 4,171 | 670 | 1,589 | 465 | – | – |
-|  | PrimeVue DataTable 4.5.5 | 731 | 8,643 | 8,133 | 21.7 | 3,086 | 36.3 | – | – |
-|  | Element Plus Table V2 2.14.8 | 41.5 | 920 | 653 | 2.77 | 2,124 | 1,019 | – | – |
-|  | Infinite Table 10.2.0 | 488 | 1,540 | 1,339 | 90.8 | 1,781 | 440 | – | – |
-| 2026-11-17<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 2<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-5.0.5_element-plus-2.14.8_infinite-10.1.5) | TanStack Table 9.3.1 | 936 | 4,292 | 3,487 | 287 | 1,310 | 437 | – | – |
-|  | AG Grid 36.3.0 | 3,147 | 3,950 | 3,866 | 670 | 1,941 | 496 | – | – |
-|  | PrimeVue DataTable 5.0.5 | 610 | 10,592 | 8,536 | 22 | 3,464 | 32.6 | – | – |
-|  | Element Plus Table V2 2.14.8 | 74 | 1,003 | 649 | 2.77 | 2,733 | 1,358 | – | – |
-|  | Infinite Table 10.1.5 | 614 | 1,894 | 1,427 | 90.7 | 2,406 | 674 | – | – |
-| 2026-11-17<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 7763 64-Core Processor × 2<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.8_infinite-10.1.5) | TanStack Table 9.3.1 | 1,166 | 4,693 | 3,866 | 287 | 1,556 | 536 | – | – |
-|  | AG Grid 36.3.0 | 3,828 | 3,992 | 3,997 | 670 | 2,359 | 602 | – | – |
-|  | PrimeVue DataTable 4.5.5 | 1,474 | 14,191 | 11,704 | 21.6 | 3,618 | 30 | – | – |
-|  | Element Plus Table V2 2.14.8 | 95.2 | 1,157 | 761 | 2.77 | 3,029 | 1,779 | – | – |
-|  | Infinite Table 10.1.5 | 732 | 2,202 | 1,572 | 90.7 | 2,622 | 825 | – | – |
+| Run | Grid | Mount 1M | Memory 1M | Vertical scroll work 1M | Horizontal scroll work 1M | Update sorted 1M | Feed lag sorted 1M |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 2026-12-14<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-37.0.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-12.1.1) | TanStack Table 9.3.1 | 616 | 303 | 788 | 316 | 3,954 | 7,110 |
+|  | AG Grid 37.0.0 | 2,196 | 659 | 1,326 | 374 | 5,505 | 6,059 |
+|  | PrimeVue DataTable 4.5.5 | 900 | 21.7 | 3,165 | 27.4 | 8,592 | 13,236 |
+|  | Element Plus Table V2 2.14.9 | 50.7 | 2.78 | 1,978 | 929 | 698 | 817 |
+|  | Infinite Table 12.1.1 | 502 | 90.9 | 1,539 | 419 | 551 | 545 |
+| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-37.0.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-12.1.0) | TanStack Table 9.3.1 | 499 | 303 | 726 | 305 | 3,240 | 7,232 |
+|  | AG Grid 37.0.0 | 1,965 | 659 | 1,274 | 365 | 3,972 | 5,429 |
+|  | PrimeVue DataTable 4.5.5 | 719 | 21.7 | 3,036 | 17.3 | 6,379 | 10,376 |
+|  | Element Plus Table V2 2.14.9 | 41.8 | 2.78 | 2,059 | 869 | 520 | 722 |
+|  | Infinite Table 12.1.0 | 414 | 90.8 | 1,544 | 380 | 394 | 735 |
+| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-37.0.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-12.0.0) | TanStack Table 9.3.1 | 616 | 303 | 769 | 342 | 4,488 | 7,256 |
+|  | AG Grid 37.0.0 | 2,210 | 659 | 1,309 | 387 | 5,987 | 5,912 |
+|  | PrimeVue DataTable 4.5.5 | 869 | 21.7 | 3,239 | 36.8 | 9,752 | 13,223 |
+|  | Element Plus Table V2 2.14.9 | 46.4 | 2.78 | 1,929 | 973 | 747 | 952 |
+|  | Infinite Table 12.0.0 | 516 | 90.8 | 1,487 | 439 | 605 | 838 |
+| 2026-12-08<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-12.0.0) | TanStack Table 9.3.1 | 627 | 287 | 939 | 406 | 4,054 | 8,775 |
+|  | AG Grid 36.3.0 | 2,395 | 670 | 1,647 | 497 | 5,391 | 7,436 |
+|  | PrimeVue DataTable 4.5.5 | 891 | 21.6 | 3,186 | 55.8 | 8,810 | 14,371 |
+|  | Element Plus Table V2 2.14.9 | 48 | 2.77 | 2,213 | 1,072 | 681 | 1,034 |
+|  | Infinite Table 12.0.0 | 530 | 90.8 | 1,692 | 488 | 533 | 688 |
+| 2026-12-03<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-11.1.0) | TanStack Table 9.3.1 | 612 | 287 | 805 | 332 | 3,612 | 7,568 |
+|  | AG Grid 36.3.0 | 2,343 | 670 | 1,481 | 396 | 4,943 | 6,462 |
+|  | PrimeVue DataTable 4.5.5 | 847 | 21.6 | 3,113 | 36.8 | 8,219 | 13,158 |
+|  | Element Plus Table V2 2.14.9 | 47.6 | 2.77 | 1,961 | 944 | 636 | 835 |
+|  | Infinite Table 11.1.0 | 490 | 90.8 | 1,559 | 443 | 496 | 898 |
+| 2026-12-02<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-11.0.3) | TanStack Table 9.3.1 | 626 | 287 | 771 | 318 | 3,947 | 7,793 |
+|  | AG Grid 36.3.0 | 2,349 | 670 | 1,471 | 367 | 5,381 | 6,893 |
+|  | PrimeVue DataTable 4.5.5 | 878 | 21.6 | 3,301 | 32.8 | 8,485 | 13,960 |
+|  | Element Plus Table V2 2.14.9 | 49.2 | 2.77 | 1,982 | 957 | 684 | 978 |
+|  | Infinite Table 11.0.3 | 494 | 90.8 | 1,533 | 417 | 536 | 709 |
+| 2026-12-01<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-11.0.2) | TanStack Table 9.3.1 | 582 | 287 | 873 | 344 | 4,405 | 8,201 |
+|  | AG Grid 36.3.0 | 2,355 | 670 | 1,582 | 420 | 5,202 | 5,908 |
+|  | PrimeVue DataTable 4.5.5 | 839 | 21.6 | 3,114 | 16.2 | 8,660 | 11,975 |
+|  | Element Plus Table V2 2.14.9 | 46.7 | 2.77 | 2,067 | 876 | 671 | 1,102 |
+|  | Infinite Table 11.0.2 | 632 | 90.8 | 1,484 | 371 | 514 | 877 |
+| 2026-11-27<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-11.0.1) | TanStack Table 9.3.1 | 537 | 287 | 894 | 381 | 4,350 | 5,189 |
+|  | AG Grid 36.3.0 | 2,266 | 670 | 1,621 | 437 | 4,460 | 6,529 |
+|  | PrimeVue DataTable 4.5.5 | 782 | 21.6 | 3,071 | 36.1 | 7,065 | 13,358 |
+|  | Element Plus Table V2 2.14.9 | 44.7 | 2.77 | 2,051 | 981 | 608 | 956 |
+|  | Infinite Table 11.0.1 | 502 | 90.8 | 1,609 | 444 | 431 | 761 |
+| 2026-11-26<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.8_infinite-11.0.0) | TanStack Table 9.3.1 | 592 | 287 | 743 | 299 | 3,532 | 5,693 |
+|  | AG Grid 36.3.0 | 2,169 | 670 | 1,379 | 343 | 4,772 | 5,584 |
+|  | PrimeVue DataTable 4.5.5 | 830 | 21.6 | 3,172 | 27.7 | 7,958 | 12,257 |
+|  | Element Plus Table V2 2.14.8 | 48.8 | 2.77 | 1,881 | 902 | 622 | 1,190 |
+|  | Infinite Table 11.0.0 | 458 | 90.8 | 1,474 | 397 | 496 | 769 |
+| 2026-11-25<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.8_infinite-10.2.1) | TanStack Table 9.3.1 | 614 | 287 | 798 | 335 | 4,077 | 5,262 |
+|  | AG Grid 36.3.0 | 2,382 | 670 | 1,490 | 381 | 5,611 | 7,669 |
+|  | PrimeVue DataTable 4.5.5 | 891 | 21.6 | 3,186 | 29.2 | 8,962 | 15,156 |
+|  | Element Plus Table V2 2.14.8 | 48.6 | 2.77 | 2,088 | 887 | 671 | 1,228 |
+|  | Infinite Table 10.2.1 | 527 | 90.8 | 1,624 | 402 | 536 | 984 |
+| 2026-11-17<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.8_infinite-10.2.0) | TanStack Table 9.3.1 | 512 | 287 | 860 | 357 | – | – |
+|  | AG Grid 36.3.0 | 2,221 | 670 | 1,589 | 465 | – | – |
+|  | PrimeVue DataTable 4.5.5 | 731 | 21.7 | 3,086 | 36.3 | – | – |
+|  | Element Plus Table V2 2.14.8 | 41.5 | 2.77 | 2,124 | 1,019 | – | – |
+|  | Infinite Table 10.2.0 | 488 | 90.8 | 1,781 | 440 | – | – |
+| 2026-11-17<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 2<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-5.0.5_element-plus-2.14.8_infinite-10.1.5) | TanStack Table 9.3.1 | 936 | 287 | 1,310 | 437 | – | – |
+|  | AG Grid 36.3.0 | 3,147 | 670 | 1,941 | 496 | – | – |
+|  | PrimeVue DataTable 5.0.5 | 610 | 22 | 3,464 | 32.6 | – | – |
+|  | Element Plus Table V2 2.14.8 | 74 | 2.77 | 2,733 | 1,358 | – | – |
+|  | Infinite Table 10.1.5 | 614 | 90.7 | 2,406 | 674 | – | – |
+| 2026-11-17<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 7763 64-Core Processor × 2<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.8_infinite-10.1.5) | TanStack Table 9.3.1 | 1,166 | 287 | 1,556 | 536 | – | – |
+|  | AG Grid 36.3.0 | 3,828 | 670 | 2,359 | 602 | – | – |
+|  | PrimeVue DataTable 4.5.5 | 1,474 | 21.6 | 3,618 | 30 | – | – |
+|  | Element Plus Table V2 2.14.8 | 95.2 | 2.77 | 3,029 | 1,779 | – | – |
+|  | Infinite Table 10.1.5 | 732 | 90.7 | 2,622 | 825 | – | – |
+
+### Sorting 1M rows
+
+The same runs: the three clicks on the header of a string column and of a number column - ascending (the first, cold sort), descending, and back to unsorted - from the click to the rows painted, in ms. The older runs did not measure the third click.
+
+| Run | Grid | String asc | String desc | String unsort | Number asc | Number desc | Number unsort |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 2026-12-14<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-37.0.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-12.1.1) | TanStack Table 9.3.1 | 4,117 | 4,156 | – | 3,357 | 3,354 | – |
+|  | AG Grid 37.0.0 | 4,642 | 4,516 | – | 3,990 | 3,900 | – |
+|  | PrimeVue DataTable 4.5.5 | 10,537 | 10,577 | – | 8,715 | 8,953 | – |
+|  | Element Plus Table V2 2.14.9 | 1,002 | 1,070 | – | 646 | 699 | – |
+|  | Infinite Table 12.1.1 | 1,553 | 665 | – | 580 | 556 | – |
+| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-37.0.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-12.1.0) | TanStack Table 9.3.1 | 4,056 | 3,737 | – | 2,729 | 2,616 | – |
+|  | AG Grid 37.0.0 | 3,330 | 3,318 | – | 3,357 | 3,410 | – |
+|  | PrimeVue DataTable 4.5.5 | 8,098 | 8,106 | – | 6,498 | 6,520 | – |
+|  | Element Plus Table V2 2.14.9 | 887 | 910 | – | 542 | 548 | – |
+|  | Infinite Table 12.1.0 | 1,387 | 597 | – | 454 | 421 | – |
+| 2026-12-10<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-37.0.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-12.0.0) | TanStack Table 9.3.1 | 3,987 | 3,970 | – | 3,216 | 3,229 | – |
+|  | AG Grid 37.0.0 | 4,216 | 4,223 | – | 4,226 | 4,285 | – |
+|  | PrimeVue DataTable 4.5.5 | 10,093 | 9,869 | – | 8,468 | 8,585 | – |
+|  | Element Plus Table V2 2.14.9 | 985 | 1,030 | – | 618 | 694 | – |
+|  | Infinite Table 12.0.0 | 1,516 | 1,530 | – | 565 | 561 | – |
+| 2026-12-08<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-12.0.0) | TanStack Table 9.3.1 | 4,297 | 4,214 | – | 3,701 | 3,876 | – |
+|  | AG Grid 36.3.0 | 4,644 | 4,707 | – | 5,005 | 5,207 | – |
+|  | PrimeVue DataTable 4.5.5 | 10,519 | 10,867 | – | 9,892 | 9,868 | – |
+|  | Element Plus Table V2 2.14.9 | 1,010 | 1,078 | – | 726 | 766 | – |
+|  | Infinite Table 12.0.0 | 1,602 | 1,640 | – | 639 | 618 | – |
+| 2026-12-03<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-11.1.0) | TanStack Table 9.3.1 | 3,733 | 3,601 | – | 3,393 | 3,424 | – |
+|  | AG Grid 36.3.0 | 3,860 | 3,973 | – | 4,452 | 4,163 | – |
+|  | PrimeVue DataTable 4.5.5 | 9,539 | 9,546 | – | 8,699 | 8,658 | – |
+|  | Element Plus Table V2 2.14.9 | 904 | 998 | – | 612 | 698 | – |
+|  | Infinite Table 11.1.0 | 1,429 | 1,474 | – | 598 | 533 | – |
+| 2026-12-02<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-11.0.3) | TanStack Table 9.3.1 | 3,905 | 3,782 | – | 3,361 | 3,293 | – |
+|  | AG Grid 36.3.0 | 4,457 | 4,299 | – | 4,398 | 4,194 | – |
+|  | PrimeVue DataTable 4.5.5 | 10,086 | 10,162 | – | 8,847 | 8,919 | – |
+|  | Element Plus Table V2 2.14.9 | 957 | 1,007 | – | 618 | 675 | – |
+|  | Infinite Table 11.0.3 | 1,450 | 1,544 | – | 565 | 548 | – |
+| 2026-12-01<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-11.0.2) | TanStack Table 9.3.1 | 3,310 | 3,405 | – | 3,293 | 3,030 | – |
+|  | AG Grid 36.3.0 | 3,276 | 3,356 | – | 4,194 | 4,181 | – |
+|  | PrimeVue DataTable 4.5.5 | 7,876 | 7,535 | – | 7,555 | 8,217 | – |
+|  | Element Plus Table V2 2.14.9 | 850 | 828 | – | 611 | 675 | – |
+|  | Infinite Table 11.0.2 | 1,325 | 1,470 | – | 512 | 538 | – |
+| 2026-11-27<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.9_infinite-11.0.1) | TanStack Table 9.3.1 | 3,617 | 3,541 | – | 3,464 | 3,340 | – |
+|  | AG Grid 36.3.0 | 3,771 | 3,547 | – | 4,309 | 4,187 | – |
+|  | PrimeVue DataTable 4.5.5 | 8,898 | 8,540 | – | 8,094 | 7,705 | – |
+|  | Element Plus Table V2 2.14.9 | 904 | 894 | – | 651 | 678 | – |
+|  | Infinite Table 11.0.1 | 1,391 | 1,524 | – | 522 | 593 | – |
+| 2026-11-26<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.8_infinite-11.0.0) | TanStack Table 9.3.1 | 3,314 | 3,234 | – | 2,750 | 2,626 | – |
+|  | AG Grid 36.3.0 | 3,305 | 3,356 | – | 3,483 | 3,622 | – |
+|  | PrimeVue DataTable 4.5.5 | 8,862 | 9,019 | – | 7,834 | 7,943 | – |
+|  | Element Plus Table V2 2.14.8 | 801 | 839 | – | 551 | 621 | – |
+|  | Infinite Table 11.0.0 | 1,229 | 1,323 | – | 515 | 525 | – |
+| 2026-11-25<br>GitHub Actions, ubuntu-24.04 · Intel(R) Xeon(R) 6975P-C × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.8_infinite-10.2.1) | TanStack Table 9.3.1 | 3,833 | 3,767 | – | 3,356 | 3,417 | – |
+|  | AG Grid 36.3.0 | 4,140 | 4,140 | – | 4,514 | 4,489 | – |
+|  | PrimeVue DataTable 4.5.5 | 9,962 | 9,967 | – | 8,885 | 9,070 | – |
+|  | Element Plus Table V2 2.14.8 | 934 | 1,001 | – | 626 | 695 | – |
+|  | Infinite Table 10.2.1 | 1,449 | 1,510 | – | 569 | 576 | – |
+| 2026-11-17<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V45 96-Core Processor × 4<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.8_infinite-10.2.0) | TanStack Table 9.3.1 | 3,520 | 3,934 | – | 3,446 | 3,329 | – |
+|  | AG Grid 36.3.0 | 4,250 | 3,668 | – | 4,171 | 4,161 | – |
+|  | PrimeVue DataTable 4.5.5 | 8,643 | 9,183 | – | 8,133 | 8,570 | – |
+|  | Element Plus Table V2 2.14.8 | 920 | 936 | – | 653 | 644 | – |
+|  | Infinite Table 10.2.0 | 1,540 | 1,668 | – | 1,339 | 1,328 | – |
+| 2026-11-17<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 9V74 80-Core Processor × 2<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-5.0.5_element-plus-2.14.8_infinite-10.1.5) | TanStack Table 9.3.1 | 4,292 | 4,166 | – | 3,487 | 3,307 | – |
+|  | AG Grid 36.3.0 | 3,950 | 3,982 | – | 3,866 | 3,933 | – |
+|  | PrimeVue DataTable 5.0.5 | 10,592 | 10,558 | – | 8,536 | 8,901 | – |
+|  | Element Plus Table V2 2.14.8 | 1,003 | 1,021 | – | 649 | 737 | – |
+|  | Infinite Table 10.1.5 | 1,894 | 2,207 | – | 1,427 | 1,590 | – |
+| 2026-11-17<br>GitHub Actions, ubuntu-24.04 · AMD EPYC 7763 64-Core Processor × 2<br>[branch](https://github.com/infinite-table/vue-datagrid-performance-comparison/tree/versions/ag-grid-36.3.0_tanstack-9.3.1_primevue-4.5.5_element-plus-2.14.8_infinite-10.1.5) | TanStack Table 9.3.1 | 4,693 | 4,473 | – | 3,866 | 3,564 | – |
+|  | AG Grid 36.3.0 | 3,992 | 4,001 | – | 3,997 | 4,058 | – |
+|  | PrimeVue DataTable 4.5.5 | 14,191 | 14,583 | – | 11,704 | 12,099 | – |
+|  | Element Plus Table V2 2.14.8 | 1,157 | 1,202 | – | 761 | 773 | – |
+|  | Infinite Table 10.1.5 | 2,202 | 2,366 | – | 1,572 | 1,761 | – |
 
 <!-- results:end -->
 
@@ -436,6 +508,9 @@ page follows the "Virtual Scroll" example of its
 - the table has `table-layout: fixed` and the width of all the columns, and
   the cells have a height of 40px and no vertical padding, so a row is exactly
   40px high
+- `removableSort`, so the third click on a header removes the sort. That is
+  the default of TanStack Table, AG Grid and Infinite Table; without it the
+  clicks go on reversing the order
 
 **It does not virtualize columns.** Its documentation says the virtual
 scroller of `DataTable` supports the vertical orientation only, and every
@@ -459,7 +534,8 @@ and leaves the rest to the page. What is set, and what the page does:
   [documentation](https://element-plus.org/en-US/component/table-v2.html), the
   page keeps the sort state and gives the table a sorted copy of the array:
   `Array.prototype.sort` with a comparator that uses `<` and `>` on the values
-  of the column. So for this table the sorting scenarios measure the browser's
+  of the column. After the third click on a header it gives the table the
+  original array. So for this table the sorting scenarios measure the browser's
   sort and the table rendering the new array - not a sorting implementation
   of the table, which the other four have (TanStack Table's is in its row
   model).
@@ -500,7 +576,7 @@ The report has these numbers for every run, under each size.
 | Id                       |                                                                                            |
 | ------------------------ | ------------------------------------------------------------------------------------------ |
 | `mount`                  | mount the grid, all rows in memory: time to first rows painted, to settled, memory, DOM    |
-| `sort-string`            | click a string column header - ascending (cold), then descending                           |
+| `sort-string`            | click a string column header 3 times: ascending (cold), descending, back to unsorted       |
 | `sort-number`            | the same, for a number column                                                              |
 | `scroll-jump`            | ten programmatic jumps to far-away scroll positions                                        |
 | `scroll-vertical`        | a wheel gesture down: frame rate, frame outcomes, main-thread work                         |

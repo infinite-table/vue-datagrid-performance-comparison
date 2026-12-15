@@ -97,12 +97,14 @@ const rows = computed(() => {
   });
 });
 
-// a new column is sorted ascending, and the next click on it reverses the
-// order - what the other grids do
+// a new column is sorted ascending, the next click on it reverses the order,
+// and the one after that removes the sort - what the other grids do
 function onColumnSort({ key }: SortBy) {
-  const order =
-    sortBy.value.key === key && sortBy.value.order === 'asc' ? 'desc' : 'asc';
-  sortBy.value = { key, order } as SortBy;
+  const current = sortBy.value.key === key ? sortBy.value.order : null;
+  sortBy.value =
+    current === 'desc'
+      ? {}
+      : ({ key, order: current === 'asc' ? 'desc' : 'asc' } as SortBy);
 }
 </script>
 

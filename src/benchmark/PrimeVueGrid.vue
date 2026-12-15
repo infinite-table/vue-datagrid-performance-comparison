@@ -7,6 +7,8 @@
  *  - same row height / header height / column widths (the columns get their
  *    width and the cells their height through `style`, as in the "Virtual
  *    Scroll" example of its documentation)
+ *  - `removableSort`: the third click on a header removes the sort, which is
+ *    the default of the other grids
  *
  * For the live-update scenarios (see updates.ts): the sorted view sets
  * `sortField` / `sortOrder`, the filtered view `filters` (with no filter UI in
@@ -79,6 +81,7 @@ const headerStyle = { ...cellStyle, height: `${BENCH_HEADER_HEIGHT}px` };
     dataKey="id"
     :sortField="view === 'sorted' ? BENCH_SORT_FIELD : undefined"
     :sortOrder="view === 'sorted' ? BENCH_SORT_DIR : undefined"
+    :removableSort="true"
     :filters="filters"
     :scrollable="true"
     scrollHeight="flex"
