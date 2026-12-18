@@ -1,11 +1,11 @@
 # TanStack Table vs AG Grid vs PrimeVue DataTable vs Element Plus Table V2 vs Infinite Table — benchmark report
 
-- Run: `ci` · 2026-12-17T22:21:35.390Z
-- TanStack Table 9.3.1 · AG Grid 37.0.0 · PrimeVue DataTable 4.5.5 · Element Plus Table V2 2.14.9 · Infinite Table 12.2.0
+- Run: `ci` · 2026-12-18T05:42:45.740Z
+- TanStack Table 9.3.1 · AG Grid 37.0.0 · PrimeVue DataTable 4.5.5 · Element Plus Table V2 2.14.10 · Infinite Table 12.2.0
 - 1,000,000 rows (data checksum `1000000:19e5eebe`) × 20 columns, identical data for every grid
 - Chrome 136.0.7103.25 · headless · CPU throttling 1× · viewport 1400×1000
 - 5 measured runs per grid per scenario (+1 warmup, discarded), interleaved, fresh browser context per run
-- Linux 7.0.0-1018-aws x64 · Intel(R) Xeon(R) 6975P-C × 4
+- Linux 7.0.0-1020-azure x64 · AMD EPYC 9V74 80-Core Processor × 4
 - Served from http://localhost:5570/
 - Grid body: 759-760 px high, with the same number of rows in view in every grid (to get there, the setup made the boxes taller: TanStack +2 px, AG Grid +3 px, Infinite +24 px)
 
@@ -27,14 +27,14 @@ Mount the grid with all the rows (data already in memory). "Visible" = from setS
 
 | Metric | TanStack median (sd) | AG Grid median (sd) | PrimeVue median (sd) | Element Plus median (sd) | Infinite median (sd) | Infinite vs TanStack | Infinite vs AG Grid | Infinite vs PrimeVue | Infinite vs Element Plus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Time to first rows painted (lower is better) | 602 ms (±5.12) | 2162 ms (±29.5) | 884 ms (±22.3) | 45.4 ms (±2.66) | 482 ms (±10.9) | 0.80 × (0.76–0.81) **Infinite** | 0.22 × (0.21–0.23) **Infinite** | 0.55 × (0.52–0.56) **Infinite** | 10.6 × (9.44–10.9) **Element Plus** |
-| Time until settled (lower is better) | 602 ms (±5.12) | 2266 ms (±29.6) | 884 ms (±22.3) | 45.4 ms (±2.66) | 493 ms (±11.6) | 0.82 × (0.78–0.84) **Infinite** | 0.22 × (0.21–0.22) **Infinite** | 0.56 × (0.53–0.58) **Infinite** | 10.9 × (9.65–11.1) **Element Plus** |
-| Main thread: layout (lower is better) | 3.72 ms (±0.65) | 6.69 ms (±0.40) | 9.40 ms (±1.96) | 4.45 ms (±0.18) | 4.49 ms (±1.54) | 1.20 × (0.90–1.94) ≈ | 0.67 × (0.51–1.08) ≈ | 0.48 × (0.33–0.77) **Infinite** | 1.01 × (0.74–1.62) ≈ |
-| Main thread: style recalc (lower is better) | 1.38 ms (±0.25) | 11.6 ms (±0.27) | 6.43 ms (±1.67) | 2.44 ms (±0.04) | 8.21 ms (±0.78) | 5.97 × (3.99–6.69) **TanStack** | 0.71 × (0.58–0.74) **Infinite** | 1.28 × (0.82–1.39) ≈ | 3.37 × (2.74–3.43) **Element Plus** |
-| Main thread: all tasks (lower is better) | 604 ms (±5.15) | 2202 ms (±30.2) | 894 ms (±24.8) | 48.6 ms (±2.40) | 523 ms (±14.9) | 0.87 × (0.83–0.89) **Infinite** | 0.24 × (0.23–0.24) **Infinite** | 0.58 × (0.55–0.60) **Infinite** | 10.8 × (9.86–11.1) **Element Plus** |
-| Memory retained by grid: total (lower is better) | 303 MB (±0.00) | 659 MB (±0.05) | 21.7 MB (±0.01) | 2.78 MB (±0.00) | 90.9 MB (±0.01) | 0.30 × (0.30–0.30) **Infinite** | 0.14 × (0.14–0.14) **Infinite** | 4.18 × (4.18–4.18) **PrimeVue** | 32.7 × (32.7–32.7) **Element Plus** |
-| JS heap retained by grid (lower is better) | 287 MB (±0.00) | 659 MB (±0.05) | 21.6 MB (±0.02) | 2.78 MB (±0.00) | 90.9 MB (±0.01) | 0.32 × (0.32–0.32) **Infinite** | 0.14 × (0.14–0.14) **Infinite** | 4.20 × (4.20–4.21) **PrimeVue** | 32.7 × (32.7–32.7) **Element Plus** |
-| ArrayBuffers retained by grid (lower is better) | 15.3 MB (±0.00) | 0.06 MB (±0.00) | 0.14 MB (±0.03) | 0.00 MB (±0.00) | 0.00 MB (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.07 × (0.07–0.07) **Infinite** | 0.03 × (0.03–0.06) **Infinite** | 2.01 × (1.98–2.01) **Element Plus** |
+| Time to first rows painted (lower is better) | 670 ms (±11.3) | 2555 ms (±30.7) | 1019 ms (±39.4) | 52.3 ms (±2.99) | 567 ms (±45.5) | 0.85 × (0.75–0.94) **Infinite** | 0.22 × (0.20–0.24) **Infinite** | 0.56 × (0.49–0.62) **Infinite** | 10.8 × (9.60–12.0) **Element Plus** |
+| Time until settled (lower is better) | 670 ms (±11.3) | 2658 ms (±30.2) | 1019 ms (±39.4) | 52.3 ms (±2.99) | 581 ms (±46.0) | 0.87 × (0.77–0.96) **Infinite** | 0.22 × (0.19–0.24) **Infinite** | 0.57 × (0.51–0.63) **Infinite** | 11.1 × (9.88–12.3) **Element Plus** |
+| Main thread: layout (lower is better) | 4.04 ms (±0.09) | 6.36 ms (±0.21) | 16.1 ms (±3.00) | 5.17 ms (±0.11) | 4.07 ms (±0.24) | 1.01 × (0.94–1.09) ≈ | 0.64 × (0.60–0.69) **Infinite** | 0.25 × (0.23–0.38) **Infinite** | 0.79 × (0.73–0.85) **Infinite** |
+| Main thread: style recalc (lower is better) | 1.65 ms (±0.09) | 13.2 ms (±0.41) | 12.9 ms (±3.20) | 3.24 ms (±0.06) | 8.17 ms (±0.63) | 4.94 × (4.44–5.67) **TanStack** | 0.62 × (0.60–0.71) **Infinite** | 0.63 × (0.55–1.05) ≈ | 2.52 × (2.40–2.90) **Element Plus** |
+| Main thread: all tasks (lower is better) | 690 ms (±11.9) | 2601 ms (±29.7) | 1068 ms (±28.0) | 56.7 ms (±3.17) | 616 ms (±47.2) | 0.89 × (0.80–0.99) **Infinite** | 0.24 × (0.21–0.26) **Infinite** | 0.58 × (0.52–0.63) **Infinite** | 10.9 × (9.68–12.0) **Element Plus** |
+| Memory retained by grid: total (lower is better) | 303 MB (±0.00) | 659 MB (±0.00) | 21.7 MB (±0.01) | 2.78 MB (±0.00) | 90.9 MB (±0.01) | 0.30 × (0.30–0.30) **Infinite** | 0.14 × (0.14–0.14) **Infinite** | 4.18 × (4.18–4.18) **PrimeVue** | 32.7 × (32.7–32.7) **Element Plus** |
+| JS heap retained by grid (lower is better) | 287 MB (±0.00) | 659 MB (±0.00) | 21.6 MB (±0.02) | 2.78 MB (±0.00) | 90.9 MB (±0.01) | 0.32 × (0.32–0.32) **Infinite** | 0.14 × (0.14–0.14) **Infinite** | 4.20 × (4.20–4.21) **PrimeVue** | 32.7 × (32.7–32.7) **Element Plus** |
+| ArrayBuffers retained by grid (lower is better) | 15.3 MB (±0.00) | 0.06 MB (±0.00) | 0.08 MB (±0.03) | 0.00 MB (±0.00) | 0.00 MB (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.07 × (0.07–0.07) **Infinite** | 0.06 × (0.03–0.06) **Infinite** | 1.98 × (1.98–2.19) **Element Plus** |
 | WebAssembly memory (lower is better) | 0.00 MB (±0.00) | 0.00 MB (±0.00) | 0.00 MB (±0.00) | 0.00 MB (±0.00) | 0.00 MB (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
 | DOM elements in grid (lower is better) | 352 (±0.00) | 634 (±0.00) | 1028 (±0.00) | 992 (±0.00) | 608 (±0.00) | 1.73 × (1.73–1.73) **TanStack** | 0.96 × (0.96–0.96) **Infinite** | 0.59 × (0.59–0.59) **Infinite** | 0.61 × (0.61–0.61) **Infinite** |
 
@@ -44,15 +44,15 @@ Click the "code" column header (string column, unique-ish values) three times - 
 
 | Metric | TanStack median (sd) | AG Grid median (sd) | PrimeVue median (sd) | Element Plus median (sd) | Infinite median (sd) | Infinite vs TanStack | Infinite vs AG Grid | Infinite vs PrimeVue | Infinite vs Element Plus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Ascending: click to sorted rows painted (lower is better) | 3787 ms (±143) | 4024 ms (±329) | 9622 ms (±518) | 934 ms (±64.7) | 1478 ms (±42.5) | 0.39 × (0.36–0.40) **Infinite** | 0.37 × (0.31–0.39) **Infinite** | 0.15 × (0.14–0.16) **Infinite** | 1.58 × (1.39–1.62) **Element Plus** |
-| Ascending: click to settled (lower is better) | 3787 ms (±143) | 4024 ms (±329) | 9622 ms (±518) | 934 ms (±64.7) | 1480 ms (±42.4) | 0.39 × (0.36–0.40) **Infinite** | 0.37 × (0.31–0.39) **Infinite** | 0.15 × (0.14–0.16) **Infinite** | 1.58 × (1.39–1.63) **Element Plus** |
-| Descending: click to sorted rows painted (lower is better) | 3722 ms (±157) | 4223 ms (±320) | 9627 ms (±541) | 977 ms (±40.1) | 617 ms (±31.2) | 0.17 × (0.15–0.17) **Infinite** | 0.15 × (0.13–0.16) **Infinite** | 0.06 × (0.06–0.07) **Infinite** | 0.63 × (0.56–0.66) **Infinite** |
-| Descending: click to settled (lower is better) | 3722 ms (±157) | 4223 ms (±320) | 9627 ms (±541) | 977 ms (±40.1) | 617 ms (±31.2) | 0.17 × (0.15–0.17) **Infinite** | 0.15 × (0.13–0.16) **Infinite** | 0.06 × (0.06–0.07) **Infinite** | 0.63 × (0.56–0.66) **Infinite** |
-| Unsort: click to unsorted rows painted (lower is better) | 12.9 ms (±0.50) | 182 ms (±11.0) | 975 ms (±43.5) | 28.8 ms (±0.66) | 412 ms (±37.3) | 32.0 × (27.7–35.1) **TanStack** | 2.26 × (1.94–2.52) **AG Grid** | 0.42 × (0.37–0.46) **Infinite** | 14.3 × (12.4–15.6) **Element Plus** |
-| Unsort: click to settled (lower is better) | 12.9 ms (±0.50) | 182 ms (±11.0) | 975 ms (±43.5) | 28.8 ms (±0.66) | 696 ms (±38.7) | 54.2 × (49.2–58.3) **TanStack** | 3.82 × (3.40–4.22) **AG Grid** | 0.71 × (0.66–0.77) **Infinite** | 24.1 × (22.4–25.5) **Element Plus** |
-| Ascending: main thread, all tasks (lower is better) | 3789 ms (±143) | 4029 ms (±329) | 9636 ms (±519) | 1028 ms (±76.8) | 1498 ms (±44.2) | 0.40 × (0.36–0.41) **Infinite** | 0.37 × (0.32–0.39) **Infinite** | 0.16 × (0.14–0.16) **Infinite** | 1.46 × (1.26–1.50) **Element Plus** |
-| Descending: main thread, all tasks (lower is better) | 3723 ms (±157) | 4227 ms (±320) | 9638 ms (±542) | 1147 ms (±54.3) | 616 ms (±31.9) | 0.17 × (0.14–0.17) **Infinite** | 0.15 × (0.13–0.16) **Infinite** | 0.06 × (0.06–0.07) **Infinite** | 0.54 × (0.49–0.59) **Infinite** |
-| Unsort: main thread, all tasks (lower is better) | 14.2 ms (±1.02) | 185 ms (±11.0) | 985 ms (±43.5) | 30.9 ms (±0.72) | 411 ms (±37.1) | 29.0 × (23.8–32.5) **TanStack** | 2.22 × (1.89–2.50) **AG Grid** | 0.42 × (0.36–0.46) **Infinite** | 13.3 × (11.5–14.5) **Element Plus** |
+| Ascending: click to sorted rows painted (lower is better) | 4696 ms (±449) | 4301 ms (±270) | 12492 ms (±546) | 1152 ms (±94.7) | 1956 ms (±209) | 0.42 × (0.36–0.49) **Infinite** | 0.45 × (0.40–0.53) **Infinite** | 0.16 × (0.14–0.19) **Infinite** | 1.70 × (1.48–2.03) **Element Plus** |
+| Ascending: click to settled (lower is better) | 4696 ms (±449) | 4301 ms (±270) | 12492 ms (±546) | 1152 ms (±94.7) | 1960 ms (±210) | 0.42 × (0.36–0.49) **Infinite** | 0.46 × (0.40–0.53) **Infinite** | 0.16 × (0.14–0.19) **Infinite** | 1.70 × (1.49–2.03) **Element Plus** |
+| Descending: click to sorted rows painted (lower is better) | 4617 ms (±278) | 4438 ms (±284) | 12475 ms (±439) | 1126 ms (±23.7) | 709 ms (±26.6) | 0.15 × (0.14–0.17) **Infinite** | 0.16 × (0.15–0.17) **Infinite** | 0.06 × (0.05–0.06) **Infinite** | 0.63 × (0.61–0.67) **Infinite** |
+| Descending: click to settled (lower is better) | 4617 ms (±278) | 4438 ms (±284) | 12475 ms (±439) | 1126 ms (±23.7) | 709 ms (±26.6) | 0.15 × (0.14–0.17) **Infinite** | 0.16 × (0.15–0.17) **Infinite** | 0.06 × (0.05–0.06) **Infinite** | 0.63 × (0.61–0.67) **Infinite** |
+| Unsort: click to unsorted rows painted (lower is better) | 14.1 ms (±3.88) | 179 ms (±2.71) | 1125 ms (±43.4) | 33.8 ms (±0.99) | 461 ms (±83.4) | 32.8 × (17.9–38.1) **TanStack** | 2.58 × (1.85–3.01) **AG Grid** | 0.41 × (0.29–0.48) **Infinite** | 13.6 × (9.78–15.9) **Element Plus** |
+| Unsort: click to settled (lower is better) | 14.1 ms (±3.88) | 179 ms (±2.71) | 1125 ms (±43.4) | 33.8 ms (±0.99) | 730 ms (±84.7) | 51.8 × (30.4–56.5) **TanStack** | 4.09 × (3.31–4.46) **AG Grid** | 0.65 × (0.53–0.72) **Infinite** | 21.6 × (17.5–23.6) **Element Plus** |
+| Ascending: main thread, all tasks (lower is better) | 4698 ms (±449) | 4306 ms (±269) | 12514 ms (±547) | 1209 ms (±94.1) | 2004 ms (±211) | 0.43 × (0.37–0.50) **Infinite** | 0.47 × (0.41–0.54) **Infinite** | 0.16 × (0.14–0.19) **Infinite** | 1.66 × (1.45–1.93) **Element Plus** |
+| Descending: main thread, all tasks (lower is better) | 4618 ms (±278) | 4441 ms (±284) | 12496 ms (±439) | 1193 ms (±93.8) | 709 ms (±26.3) | 0.15 × (0.14–0.17) **Infinite** | 0.16 × (0.15–0.17) **Infinite** | 0.06 × (0.05–0.06) **Infinite** | 0.59 × (0.53–0.66) **Infinite** |
+| Unsort: main thread, all tasks (lower is better) | 16.4 ms (±1.62) | 181 ms (±2.63) | 1143 ms (±42.3) | 36.8 ms (±0.71) | 464 ms (±82.8) | 28.3 × (19.3–32.9) **TanStack** | 2.56 × (1.85–2.97) **AG Grid** | 0.41 × (0.29–0.47) **Infinite** | 12.6 × (9.14–14.7) **Element Plus** |
 
 ## sort-number - 1,000,000 rows
 
@@ -60,15 +60,15 @@ Click the "salary" column header (number column, unique-ish values) three times 
 
 | Metric | TanStack median (sd) | AG Grid median (sd) | PrimeVue median (sd) | Element Plus median (sd) | Infinite median (sd) | Infinite vs TanStack | Infinite vs AG Grid | Infinite vs PrimeVue | Infinite vs Element Plus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Ascending: click to sorted rows painted (lower is better) | 3421 ms (±113) | 4761 ms (±205) | 9013 ms (±688) | 656 ms (±21.6) | 612 ms (±12.0) | 0.18 × (0.17–0.18) **Infinite** | 0.13 × (0.12–0.14) **Infinite** | 0.07 × (0.06–0.07) **Infinite** | 0.93 × (0.87–0.95) **Infinite** |
-| Ascending: click to settled (lower is better) | 3421 ms (±113) | 4761 ms (±205) | 9013 ms (±688) | 656 ms (±21.6) | 615 ms (±12.1) | 0.18 × (0.17–0.18) **Infinite** | 0.13 × (0.12–0.14) **Infinite** | 0.07 × (0.06–0.07) **Infinite** | 0.94 × (0.88–0.96) **Infinite** |
-| Descending: click to sorted rows painted (lower is better) | 3274 ms (±167) | 4684 ms (±250) | 9732 ms (±514) | 738 ms (±15.9) | 568 ms (±31.2) | 0.17 × (0.16–0.19) **Infinite** | 0.12 × (0.11–0.13) **Infinite** | 0.06 × (0.06–0.06) **Infinite** | 0.77 × (0.75–0.85) **Infinite** |
-| Descending: click to settled (lower is better) | 3274 ms (±167) | 4684 ms (±250) | 9732 ms (±514) | 738 ms (±15.9) | 568 ms (±31.2) | 0.17 × (0.16–0.19) **Infinite** | 0.12 × (0.11–0.13) **Infinite** | 0.06 × (0.06–0.06) **Infinite** | 0.77 × (0.75–0.85) **Infinite** |
-| Unsort: click to unsorted rows painted (lower is better) | 12.3 ms (±0.55) | 185 ms (±3.86) | 991 ms (±43.8) | 29.9 ms (±0.39) | 419 ms (±36.5) | 34.2 × (30.0–38.3) **TanStack** | 2.27 × (1.99–2.54) **AG Grid** | 0.42 × (0.37–0.47) **Infinite** | 14.0 × (12.3–15.7) **Element Plus** |
-| Unsort: click to settled (lower is better) | 12.3 ms (±0.55) | 185 ms (±3.86) | 991 ms (±43.8) | 29.9 ms (±0.39) | 696 ms (±36.3) | 56.7 × (51.1–59.4) **TanStack** | 3.77 × (3.41–3.95) **AG Grid** | 0.70 × (0.63–0.75) **Infinite** | 23.3 × (21.1–24.4) **Element Plus** |
-| Ascending: main thread, all tasks (lower is better) | 3832 ms (±140) | 4767 ms (±205) | 9033 ms (±688) | 754 ms (±109) | 642 ms (±10.8) | 0.17 × (0.16–0.17) **Infinite** | 0.13 × (0.13–0.14) **Infinite** | 0.07 × (0.06–0.07) **Infinite** | 0.85 × (0.72–0.99) **Infinite** |
-| Descending: main thread, all tasks (lower is better) | 3275 ms (±167) | 4688 ms (±250) | 9745 ms (±516) | 823 ms (±85.1) | 563 ms (±28.8) | 0.17 × (0.16–0.19) **Infinite** | 0.12 × (0.11–0.13) **Infinite** | 0.06 × (0.06–0.06) **Infinite** | 0.68 × (0.61–0.79) **Infinite** |
-| Unsort: main thread, all tasks (lower is better) | 14.3 ms (±0.55) | 188 ms (±3.96) | 1003 ms (±43.7) | 32.4 ms (±0.64) | 421 ms (±37.1) | 29.5 × (25.7–33.0) **TanStack** | 2.23 × (1.95–2.50) **AG Grid** | 0.42 × (0.37–0.47) **Infinite** | 13.0 × (11.3–14.5) **Element Plus** |
+| Ascending: click to sorted rows painted (lower is better) | 3486 ms (±237) | 4128 ms (±280) | 10563 ms (±573) | 671 ms (±17.2) | 622 ms (±35.0) | 0.18 × (0.16–0.19) **Infinite** | 0.15 × (0.14–0.17) **Infinite** | 0.06 × (0.05–0.06) **Infinite** | 0.93 × (0.87–1.01) ≈ |
+| Ascending: click to settled (lower is better) | 3486 ms (±237) | 4128 ms (±280) | 10563 ms (±573) | 671 ms (±17.2) | 624 ms (±35.3) | 0.18 × (0.16–0.20) **Infinite** | 0.15 × (0.14–0.17) **Infinite** | 0.06 × (0.05–0.06) **Infinite** | 0.93 × (0.87–1.02) ≈ |
+| Descending: click to sorted rows painted (lower is better) | 3522 ms (±187) | 4247 ms (±259) | 10930 ms (±369) | 800 ms (±23.7) | 644 ms (±52.1) | 0.18 × (0.16–0.20) **Infinite** | 0.15 × (0.13–0.17) **Infinite** | 0.06 × (0.05–0.06) **Infinite** | 0.81 × (0.69–0.86) **Infinite** |
+| Descending: click to settled (lower is better) | 3522 ms (±187) | 4247 ms (±259) | 10930 ms (±369) | 800 ms (±23.7) | 644 ms (±52.1) | 0.18 × (0.16–0.20) **Infinite** | 0.15 × (0.13–0.17) **Infinite** | 0.06 × (0.05–0.06) **Infinite** | 0.81 × (0.69–0.86) **Infinite** |
+| Unsort: click to unsorted rows painted (lower is better) | 14.0 ms (±3.72) | 174 ms (±6.61) | 1107 ms (±44.7) | 32.9 ms (±1.03) | 474 ms (±45.3) | 33.7 × (21.2–34.9) **TanStack** | 2.72 × (2.18–2.88) **AG Grid** | 0.43 × (0.34–0.46) **Infinite** | 14.4 × (11.5–15.3) **Element Plus** |
+| Unsort: click to settled (lower is better) | 14.0 ms (±3.72) | 174 ms (±6.61) | 1107 ms (±44.7) | 32.9 ms (±1.03) | 762 ms (±43.7) | 54.3 × (34.2–55.2) **TanStack** | 4.38 × (3.81–4.55) **AG Grid** | 0.69 × (0.60–0.74) **Infinite** | 23.1 × (20.1–24.6) **Element Plus** |
+| Ascending: main thread, all tasks (lower is better) | 3794 ms (±410) | 4133 ms (±280) | 10586 ms (±572) | 792 ms (±39.9) | 668 ms (±47.3) | 0.18 × (0.16–0.21) **Infinite** | 0.16 × (0.15–0.18) **Infinite** | 0.06 × (0.06–0.07) **Infinite** | 0.84 × (0.75–0.95) **Infinite** |
+| Descending: main thread, all tasks (lower is better) | 3523 ms (±187) | 4250 ms (±259) | 10952 ms (±370) | 900 ms (±29.6) | 646 ms (±54.0) | 0.18 × (0.15–0.20) **Infinite** | 0.15 × (0.13–0.17) **Infinite** | 0.06 × (0.05–0.06) **Infinite** | 0.72 × (0.61–0.76) **Infinite** |
+| Unsort: main thread, all tasks (lower is better) | 16.5 ms (±4.07) | 177 ms (±6.75) | 1126 ms (±45.1) | 35.5 ms (±1.24) | 476 ms (±45.4) | 28.9 × (19.1–32.1) **TanStack** | 2.69 × (2.14–2.83) **AG Grid** | 0.42 × (0.34–0.45) **Infinite** | 13.4 × (10.7–14.3) **Element Plus** |
 
 ## scroll-jump - 1,000,000 rows
 
@@ -76,10 +76,10 @@ Programmatic jumps to 10 far-away scroll positions (like dragging the scrollbar 
 
 | Metric | TanStack median (sd) | AG Grid median (sd) | PrimeVue median (sd) | Element Plus median (sd) | Infinite median (sd) | Infinite vs TanStack | Infinite vs AG Grid | Infinite vs PrimeVue | Infinite vs Element Plus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Jump to rows painted (median of jumps) (lower is better) | 13.5 ms (±0.22) | 24.6 ms (±0.28) | 262 ms (±1.43) | 33.9 ms (±0.88) | 31.4 ms (±0.49) | 2.32 × (2.28–2.39) **TanStack** | 1.28 × (1.25–1.31) **AG Grid** | 0.12 × (0.12–0.12) **Infinite** | 0.93 × (0.90–0.97) **Infinite** |
-| Jump to rows painted (worst jump) (lower is better) | 30.8 ms (±1.46) | 61.9 ms (±3.46) | 379 ms (±10.6) | 56.3 ms (±4.80) | 53.4 ms (±3.87) | 1.73 × (1.54–1.88) **TanStack** | 0.86 × (0.74–0.92) **Infinite** | 0.14 × (0.13–0.15) **Infinite** | 0.95 × (0.83–1.08) ≈ |
-| Jump to settled (median of jumps) (lower is better) | 13.5 ms (±0.22) | 24.6 ms (±0.28) | 262 ms (±1.43) | 33.9 ms (±0.88) | 31.4 ms (±0.49) | 2.32 × (2.28–2.39) **TanStack** | 1.28 × (1.25–1.31) **AG Grid** | 0.12 × (0.12–0.12) **Infinite** | 0.93 × (0.90–0.97) **Infinite** |
-| Main thread, all tasks (all jumps) (lower is better) | 176 ms (±2.36) | 320 ms (±6.23) | 2908 ms (±21.9) | 457 ms (±7.23) | 464 ms (±8.55) | 2.63 × (2.54–2.68) **TanStack** | 1.45 × (1.41–1.51) **AG Grid** | 0.16 × (0.16–0.16) **Infinite** | 1.02 × (0.99–1.05) ≈ |
+| Jump to rows painted (median of jumps) (lower is better) | 15.3 ms (±0.68) | 30.2 ms (±0.26) | 314 ms (±6.47) | 39.0 ms (±0.80) | 37.5 ms (±1.48) | 2.46 × (2.27–2.60) **TanStack** | 1.24 × (1.18–1.32) **AG Grid** | 0.12 × (0.11–0.13) **Infinite** | 0.96 × (0.92–1.02) ≈ |
+| Jump to rows painted (worst jump) (lower is better) | 35.0 ms (±6.60) | 69.6 ms (±5.98) | 486 ms (±11.9) | 61.7 ms (±2.75) | 61.5 ms (±5.36) | 1.76 × (1.23–1.96) **TanStack** | 0.88 × (0.77–0.99) **Infinite** | 0.13 × (0.11–0.14) **Infinite** | 1.00 × (0.86–1.11) ≈ |
+| Jump to settled (median of jumps) (lower is better) | 15.3 ms (±0.68) | 30.2 ms (±0.26) | 314 ms (±6.47) | 39.0 ms (±0.80) | 37.5 ms (±1.48) | 2.46 × (2.27–2.60) **TanStack** | 1.24 × (1.18–1.32) **AG Grid** | 0.12 × (0.11–0.13) **Infinite** | 0.96 × (0.92–1.02) ≈ |
+| Main thread, all tasks (all jumps) (lower is better) | 202 ms (±8.72) | 375 ms (±5.20) | 3587 ms (±43.9) | 509 ms (±6.71) | 539 ms (±12.7) | 2.67 × (2.47–2.71) **TanStack** | 1.44 × (1.37–1.48) **AG Grid** | 0.15 × (0.14–0.15) **Infinite** | 1.06 × (1.01–1.07) **Element Plus** |
 
 ## scroll-vertical - 1,000,000 rows
 
@@ -87,17 +87,17 @@ Wheel-scroll down 24000px at 8000px/s (Input.synthesizeScrollGesture - real inpu
 
 | Metric | TanStack median (sd) | AG Grid median (sd) | PrimeVue median (sd) | Element Plus median (sd) | Infinite median (sd) | Infinite vs TanStack | Infinite vs AG Grid | Infinite vs PrimeVue | Infinite vs Element Plus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Frames fully presented (higher is better) | 100 % (±21.1) | 64.6 % (±0.37) | 13.3 % (±0.21) | 50.0 % (±0.06) | 81.3 % (±6.90) | 0.81 × (0.66–1.33) ≈ | 1.26 × (1.02–1.27) **Infinite** | 6.13 × (4.97–6.33) **Infinite** | 1.63 × (1.32–1.64) **Infinite** |
-| Frames presented without main-thread update (lower is better) | 0.00 % (±21.0) | 33.2 % (±0.71) | 79.7 % (±1.75) | 49.5 % (±0.06) | 18.7 % (±6.90) | +18.7 (-19.8 to +34.1) ≈ | 0.56 × (0.54–1.03) ≈ | 0.23 × (0.23–0.43) **Infinite** | 0.38 × (0.36–0.69) **Infinite** |
-| Frames dropped (lower is better) | 0.00 % (±0.18) | 2.19 % (±1.08) | 7.08 % (±1.83) | 0.55 % (±0.12) | 0.00 % (±0.00) | 0.00 (-0.34 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** |
-| Main thread frame rate (rAF) (higher is better) | 60.0 fps (±0.00) | 58.4 fps (±0.95) | 6.00 fps (±0.15) | 59.7 fps (±0.14) | 54.2 fps (±1.29) | 0.90 × (0.87–0.92) **TanStack** | 0.93 × (0.89–0.95) **AG Grid** | 9.03 × (8.67–9.34) **Infinite** | 0.91 × (0.88–0.93) **Element Plus** |
-| p95 rAF frame interval (lower is better) | 16.8 ms (±0.05) | 16.8 ms (±0.01) | 318 ms (±7.11) | 16.8 ms (±0.05) | 33.3 ms (±9.03) | 1.98 × (1.00–1.99) **TanStack** | 1.98 × (1.00–1.98) ≈ | 0.10 × (0.05–0.11) **Infinite** | 1.98 × (1.00–1.99) **Element Plus** |
-| Worst rAF frame interval (lower is better) | 16.8 ms (±0.00) | 66.6 ms (±27.3) | 333 ms (±34.5) | 33.3 ms (±7.39) | 117 ms (±0.04) | 6.95 × (6.94–6.95) **TanStack** | 1.75 × (1.75–6.95) **AG Grid** | 0.35 × (0.29–0.37) **Infinite** | 3.50 × (3.49–6.95) **Element Plus** |
-| rAF intervals > 25ms (lower is better) | 0.00 % (±0.00) | 1.10 % (±0.74) | 60.0 % (±1.56) | 0.54 % (±0.24) | 5.99 % (±2.02) | +5.99 (+4.09 to +9.26) **TanStack** | +4.88 (+2.99 to +8.15) **AG Grid** | 0.10 × (0.07–0.15) **Infinite** | +5.45 (+3.56 to +8.72) **Element Plus** |
-| Long animation frames: total blocking (lower is better) | 0.00 ms (±0.00) | 13.0 ms (±7.30) | 2437 ms (±49.0) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 (0.00 to 0.00) ≈ | -13.0 (-13.6 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ |
-| Main thread: layout (lower is better) | 66.8 ms (±1.02) | 328 ms (±4.68) | 92.9 ms (±3.18) | 104 ms (±2.95) | 63.9 ms (±4.45) | 0.96 × (0.93–1.10) ≈ | 0.19 × (0.19–0.22) **Infinite** | 0.69 × (0.65–0.79) **Infinite** | 0.62 × (0.59–0.71) **Infinite** |
-| Main thread: style recalc (lower is better) | 33.3 ms (±0.99) | 102 ms (±2.48) | 63.1 ms (±1.20) | 92.9 ms (±2.75) | 193 ms (±11.3) | 5.79 × (5.68–6.55) **TanStack** | 1.89 × (1.86–2.14) **AG Grid** | 3.05 × (3.02–3.45) **PrimeVue** | 2.07 × (1.97–2.35) **Element Plus** |
-| Main thread: all tasks (lower is better) | 805 ms (±25.5) | 1340 ms (±44.0) | 3176 ms (±73.7) | 2045 ms (±79.1) | 1583 ms (±63.7) | 1.97 × (1.90–2.12) **TanStack** | 1.18 × (1.11–1.28) **AG Grid** | 0.50 × (0.47–0.54) **Infinite** | 0.77 × (0.73–0.84) **Infinite** |
+| Frames fully presented (higher is better) | 61.4 % (±0.25) | 50.4 % (±3.62) | 11.1 % (±0.13) | 49.4 % (±0.26) | 84.2 % (±3.37) | 1.37 × (1.25–1.39) **Infinite** | 1.67 × (1.45–1.72) **Infinite** | 7.61 × (6.96–7.75) **Infinite** | 1.70 × (1.56–1.73) **Infinite** |
+| Frames presented without main-thread update (lower is better) | 38.0 % (±0.21) | 48.3 % (±4.24) | 78.8 % (±1.17) | 48.9 % (±0.27) | 15.8 % (±3.45) | 0.42 × (0.38–0.60) **Infinite** | 0.33 × (0.30–0.48) **Infinite** | 0.20 × (0.19–0.29) **Infinite** | 0.32 × (0.30–0.47) **Infinite** |
+| Frames dropped (lower is better) | 0.34 % (±0.30) | 1.41 % (±1.20) | 10.1 % (±1.30) | 1.67 % (±0.53) | 0.00 % (±0.34) | 0.00 × (0.00–1.84) ≈ | 0.00 × (0.00–0.73) **Infinite** | 0.00 × (0.00–0.07) **Infinite** | 0.00 × (0.00–0.45) **Infinite** |
+| Main thread frame rate (rAF) (higher is better) | 60.0 fps (±0.29) | 58.7 fps (±1.25) | 5.17 fps (±0.06) | 58.4 fps (±0.60) | 45.8 fps (±3.10) | 0.76 × (0.65–0.78) **TanStack** | 0.78 × (0.66–0.81) **AG Grid** | 8.86 × (7.55–9.05) **Infinite** | 0.78 × (0.67–0.80) **Element Plus** |
+| p95 rAF frame interval (lower is better) | 16.7 ms (±0.04) | 16.8 ms (±0.04) | 419 ms (±27.8) | 16.8 ms (±0.00) | 33.4 ms (±8.25) | 2.00 × (1.99–2.99) **TanStack** | 1.99 × (1.99–2.98) **AG Grid** | 0.08 × (0.08–0.12) **Infinite** | 1.99 × (1.99–2.98) **Element Plus** |
+| Worst rAF frame interval (lower is better) | 16.8 ms (±14.8) | 50.0 ms (±16.7) | 433 ms (±7.46) | 33.4 ms (±0.00) | 133 ms (±7.44) | 7.93 × (2.67–7.94) **TanStack** | 2.67 × (2.00–4.00) **AG Grid** | 0.31 × (0.27–0.31) **Infinite** | 3.99 × (3.49–3.99) **Element Plus** |
+| rAF intervals > 25ms (lower is better) | 0.00 % (±0.30) | 1.65 % (±0.91) | 55.6 % (±0.00) | 2.75 % (±1.06) | 18.3 % (±9.49) | +18.3 (+15.9 to +38.8) **TanStack** | 11.1 × (6.45–35.5) **AG Grid** | 0.33 × (0.29–0.70) **Infinite** | 6.66 × (4.10–14.1) **Element Plus** |
+| Long animation frames: total blocking (lower is better) | 0.00 ms (±0.00) | 0.90 ms (±14.9) | 2610 ms (±56.1) | 0.00 ms (±0.00) | 0.00 ms (±3.17) | 0.00 (0.00 to +7.09) ≈ | -0.90 (-30.7 to +6.18) ≈ | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to +7.09) ≈ |
+| Main thread: layout (lower is better) | 85.1 ms (±3.90) | 405 ms (±20.5) | 94.5 ms (±5.48) | 130 ms (±2.53) | 75.2 ms (±0.56) | 0.88 × (0.83–0.94) **Infinite** | 0.19 × (0.17–0.19) **Infinite** | 0.80 × (0.75–0.88) **Infinite** | 0.58 × (0.56–0.59) **Infinite** |
+| Main thread: style recalc (lower is better) | 45.3 ms (±1.98) | 136 ms (±7.97) | 60.0 ms (±1.86) | 123 ms (±4.62) | 226 ms (±8.76) | 4.99 × (4.65–5.36) **TanStack** | 1.66 × (1.55–1.84) **AG Grid** | 3.77 × (3.51–3.89) **PrimeVue** | 1.85 × (1.72–1.96) **Element Plus** |
+| Main thread: all tasks (lower is better) | 1006 ms (±39.0) | 1664 ms (±36.2) | 3333 ms (±57.7) | 2599 ms (±60.0) | 1858 ms (±32.0) | 1.85 × (1.76–1.95) **TanStack** | 1.12 × (1.10–1.16) **AG Grid** | 0.56 × (0.55–0.58) **Infinite** | 0.72 × (0.70–0.74) **Infinite** |
 
 ## scroll-horizontal - 1,000,000 rows
 
@@ -105,17 +105,17 @@ Wheel-scroll right/left over all columns, 4 sweeps at 4000px/s (Input.synthesize
 
 | Metric | TanStack median (sd) | AG Grid median (sd) | PrimeVue median (sd) | Element Plus median (sd) | Infinite median (sd) | Infinite vs TanStack | Infinite vs AG Grid | Infinite vs PrimeVue | Infinite vs Element Plus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Frames fully presented (higher is better) | 100 % (±10.8) | 100 % (±0.00) | 96.8 % (±0.02) | 80.4 % (±0.07) | 95.8 % (±2.75) | 0.96 × (0.90–1.20) ≈ | 0.96 × (0.90–0.96) **AG Grid** | 0.99 × (0.93–0.99) **PrimeVue** | 1.19 × (1.11–1.19) **Infinite** |
-| Frames presented without main-thread update (lower is better) | 0.00 % (±10.5) | 0.00 % (±0.00) | 3.23 % (±0.02) | 18.9 % (±0.07) | 4.17 % (±2.75) | +4.17 (-15.0 to +10.4) ≈ | +4.17 (+4.14 to +10.4) **AG Grid** | 1.29 × (1.28–3.23) **PrimeVue** | 0.22 × (0.22–0.55) **Infinite** |
-| Frames dropped (lower is better) | 0.00 % (±0.39) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.68 % (±0.00) | 0.00 % (±0.00) | 0.00 (-0.71 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** |
-| Main thread frame rate (rAF) (higher is better) | 60.0 fps (±0.00) | 60.0 fps (±0.00) | 60.0 fps (±0.00) | 60.0 fps (±0.00) | 60.0 fps (±0.00) | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ |
-| p95 rAF frame interval (lower is better) | 16.7 ms (±0.05) | 16.7 ms (±0.00) | 16.7 ms (±0.00) | 16.7 ms (±0.05) | 16.7 ms (±0.04) | 1.00 × (0.99–1.01) ≈ | 1.00 × (1.00–1.01) ≈ | 1.00 × (1.00–1.01) ≈ | 1.00 × (0.99–1.01) ≈ |
-| Worst rAF frame interval (lower is better) | 16.8 ms (±0.00) | 16.8 ms (±0.00) | 16.8 ms (±0.00) | 16.8 ms (±0.00) | 16.8 ms (±0.00) | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ |
-| rAF intervals > 25ms (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
+| Frames fully presented (higher is better) | 80.3 % (±4.73) | 100 % (±12.2) | 96.7 % (±0.01) | 80.1 % (±3.42) | 85.4 % (±7.74) | 1.06 × (0.98–1.23) ≈ | 0.85 × (0.79–1.18) ≈ | 0.88 × (0.82–1.00) **PrimeVue** | 1.07 × (0.99–1.21) ≈ |
+| Frames presented without main-thread update (lower is better) | 19.0 % (±4.51) | 0.00 % (±11.3) | 3.25 % (±0.36) | 18.5 % (±2.94) | 14.6 % (±7.74) | 0.77 × (0.18–1.10) ≈ | +14.6 (-10.9 to +21.0) ≈ | 4.50 × (1.02–6.46) **PrimeVue** | 0.79 × (0.18–1.14) ≈ |
+| Frames dropped (lower is better) | 0.70 % (±0.23) | 0.00 % (±0.86) | 0.00 % (±0.37) | 1.37 % (±0.48) | 0.00 % (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 (-1.96 to 0.00) ≈ | 0.00 (-0.82 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** |
+| Main thread frame rate (rAF) (higher is better) | 60.0 fps (±0.00) | 60.0 fps (±0.00) | 60.0 fps (±0.00) | 59.5 fps (±0.00) | 60.0 fps (±0.00) | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ | 1.01 × (1.01–1.01) **Infinite** |
+| p95 rAF frame interval (lower is better) | 16.7 ms (±0.04) | 16.8 ms (±0.04) | 16.7 ms (±0.04) | 16.8 ms (±0.04) | 16.7 ms (±0.04) | 1.00 × (0.99–1.01) ≈ | 0.99 × (0.99–1.00) ≈ | 1.00 × (0.99–1.01) ≈ | 1.00 × (1.00–1.00) ≈ |
+| Worst rAF frame interval (lower is better) | 16.8 ms (±0.00) | 16.8 ms (±0.00) | 16.8 ms (±0.00) | 33.4 ms (±0.04) | 16.8 ms (±0.00) | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ | 1.00 × (1.00–1.00) ≈ | 0.50 × (0.50–0.50) **Infinite** |
+| rAF intervals > 25ms (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.79 % (±0.01) | 0.00 % (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** |
 | Long animation frames: total blocking (lower is better) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
-| Main thread: layout (lower is better) | 39.3 ms (±2.30) | 57.2 ms (±3.25) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 19.6 ms (±0.54) | 0.50 × (0.45–0.53) **Infinite** | 0.34 × (0.33–0.38) **Infinite** | +19.6 (+19.2 to +20.5) **PrimeVue** | +19.6 (+19.2 to +20.5) **Element Plus** |
-| Main thread: style recalc (lower is better) | 11.9 ms (±0.73) | 29.2 ms (±0.66) | 0.00 ms (±0.00) | 7.00 ms (±0.32) | 25.9 ms (±0.66) | 2.18 × (1.94–2.30) **TanStack** | 0.89 × (0.87–0.94) **Infinite** | +25.9 (+25.9 to +27.4) **PrimeVue** | 3.70 × (3.50–4.04) **Element Plus** |
-| Main thread: all tasks (lower is better) | 326 ms (±8.63) | 391 ms (±17.3) | 30.1 ms (±4.01) | 930 ms (±15.2) | 429 ms (±8.90) | 1.32 × (1.25–1.37) **TanStack** | 1.10 × (1.08–1.20) **AG Grid** | 14.3 × (11.5–15.9) **PrimeVue** | 0.46 × (0.45–0.48) **Infinite** |
+| Main thread: layout (lower is better) | 55.1 ms (±2.23) | 80.9 ms (±3.67) | 0.00 ms (±0.00) | 0.00 ms (±0.00) | 24.3 ms (±0.41) | 0.44 × (0.41–0.45) **Infinite** | 0.30 × (0.28–0.31) **Infinite** | +24.3 (+23.9 to +24.9) **PrimeVue** | +24.3 (+23.9 to +24.9) **Element Plus** |
+| Main thread: style recalc (lower is better) | 15.4 ms (±0.78) | 38.8 ms (±0.30) | 0.00 ms (±0.00) | 11.0 ms (±0.07) | 31.4 ms (±0.34) | 2.03 × (1.83–2.06) **TanStack** | 0.81 × (0.79–0.82) **Infinite** | +31.4 (+30.9 to +31.8) **PrimeVue** | 2.85 × (2.81–2.89) **Element Plus** |
+| Main thread: all tasks (lower is better) | 443 ms (±26.6) | 532 ms (±21.1) | 42.9 ms (±1.29) | 1269 ms (±12.7) | 528 ms (±12.8) | 1.19 × (1.07–1.24) **TanStack** | 0.99 × (0.91–1.03) ≈ | 12.3 × (11.6–12.8) **PrimeVue** | 0.42 × (0.41–0.43) **Infinite** |
 
 ## correctness-vertical - 1,000,000 rows
 
@@ -123,9 +123,9 @@ Same kind of vertical wheel gesture, faster (20000px/s). After every painted fra
 
 | Metric | TanStack median (sd) | AG Grid median (sd) | PrimeVue median (sd) | Element Plus median (sd) | Infinite median (sd) | Infinite vs TanStack | Infinite vs AG Grid | Infinite vs PrimeVue | Infinite vs Element Plus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Blank samples (lower is better) | 1.79 % (±0.62) | 1.89 % (±0.68) | 0.00 % (±0.00) | 2.40 % (±0.56) | 0.00 % (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** |
+| Blank samples (lower is better) | 2.31 % (±0.34) | 2.62 % (±0.50) | 0.00 % (±0.00) | 2.22 % (±1.74) | 0.00 % (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** |
 | Wrong/stale samples (lower is better) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ | 0.00 (0.00 to 0.00) ≈ |
-| Frames with any blank/wrong sample (lower is better) | 8.97 % (±3.12) | 9.46 % (±3.41) | 0.00 % (±0.00) | 12.0 % (±2.80) | 0.00 % (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** |
+| Frames with any blank/wrong sample (lower is better) | 11.5 % (±1.70) | 13.1 % (±2.48) | 0.00 % (±0.00) | 11.1 % (±8.72) | 0.00 % (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ | 0.00 × (0.00–0.00) **Infinite** |
 | Worst frame: correct samples (higher is better) | 80.0 % (±0.00) | 80.0 % (±0.00) | 100 % (±0.00) | 80.0 % (±0.00) | 100 % (±0.00) | 1.25 × (1.25–1.25) **Infinite** | 1.25 × (1.25–1.25) **Infinite** | 1.00 × (1.00–1.00) ≈ | 1.25 × (1.25–1.25) **Infinite** |
 
 ## correctness-horizontal - 1,000,000 rows
@@ -145,10 +145,10 @@ Fast vertical wheel gesture (20000px/s) while recording what the compositor actu
 
 | Metric | TanStack median (sd) | AG Grid median (sd) | PrimeVue median (sd) | Element Plus median (sd) | Infinite median (sd) | Infinite vs TanStack | Infinite vs AG Grid | Infinite vs PrimeVue | Infinite vs Element Plus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Captured frames with blank rows (lower is better) | 7.81 % (±2.71) | 15.1 % (±2.46) | 94.6 % (±0.57) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ |
-| Blank body area (avg over frames) (lower is better) | 2.23 % (±0.62) | 7.88 % (±1.84) | 89.2 % (±0.37) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ |
-| Worst frame: blank rows (lower is better) | 11.0 rows (±3.70) | 18.0 rows (±0.00) | 18.0 rows (±0.00) | 0.00 rows (±0.00) | 0.00 rows (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ |
-| Captured frames (higher is better) | 65.0 (±2.95) | 53.0 (±0.84) | 74.0 (±0.55) | 61.0 (±1.64) | 73.0 (±0.55) | 1.12 × (1.04–1.18) **Infinite** | 1.38 × (1.35–1.40) **Infinite** | 0.99 × (0.97–1.00) ≈ | 1.20 × (1.14–1.22) **Infinite** |
+| Captured frames with blank rows (lower is better) | 14.1 % (±2.31) | 20.0 % (±5.64) | 94.6 % (±0.00) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ |
+| Blank body area (avg over frames) (lower is better) | 6.20 % (±0.94) | 13.2 % (±2.68) | 90.2 % (±0.04) | 0.00 % (±0.00) | 0.00 % (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ |
+| Worst frame: blank rows (lower is better) | 18.0 rows (±2.17) | 18.0 rows (±0.00) | 18.0 rows (±0.00) | 0.00 rows (±0.00) | 0.00 rows (±0.00) | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 × (0.00–0.00) **Infinite** | 0.00 (0.00 to 0.00) ≈ |
+| Captured frames (higher is better) | 61.0 (±2.28) | 47.0 (±2.17) | 74.0 (±0.00) | 47.0 (±0.55) | 69.0 (±2.12) | 1.13 × (1.06–1.20) **Infinite** | 1.47 × (1.38–1.57) **Infinite** | 0.93 × (0.89–0.96) **PrimeVue** | 1.47 × (1.40–1.54) **Infinite** |
 
 ## updates-low - 1,000,000 rows
 
@@ -156,12 +156,12 @@ Live updates, low frequency. The grid shows the rows in the order of the data. 5
 
 | Metric | TanStack median (sd) | AG Grid median (sd) | PrimeVue median (sd) | Element Plus median (sd) | Infinite median (sd) | Infinite vs TanStack | Infinite vs AG Grid | Infinite vs PrimeVue | Infinite vs Element Plus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Update to rows painted (median of updates) (lower is better) | 455 ms (±9.44) | 108 ms (±5.61) | 660 ms (±8.43) | 22.2 ms (±1.22) | 358 ms (±24.2) | 0.79 × (0.71–0.84) **Infinite** | 3.31 × (2.98–3.68) **AG Grid** | 0.54 × (0.49–0.58) **Infinite** | 16.1 × (14.2–17.6) **Element Plus** |
-| Update to rows painted (worst update) (lower is better) | 642 ms (±10.7) | 120 ms (±6.07) | 850 ms (±14.2) | 46.3 ms (±17.6) | 458 ms (±22.2) | 0.71 × (0.66–0.75) **Infinite** | 3.82 × (3.49–4.22) **AG Grid** | 0.54 × (0.50–0.56) **Infinite** | 9.90 × (6.24–15.6) **Element Plus** |
-| Update to settled (median of updates) (lower is better) | 455 ms (±9.44) | 108 ms (±5.61) | 660 ms (±8.43) | 22.2 ms (±1.22) | 358 ms (±24.2) | 0.79 × (0.71–0.84) **Infinite** | 3.31 × (2.98–3.68) **AG Grid** | 0.54 × (0.49–0.58) **Infinite** | 16.1 × (14.2–17.6) **Element Plus** |
-| Main thread: layout (all updates) (lower is better) | 4.14 ms (±0.29) | 2.61 ms (±0.40) | 8.70 ms (±0.60) | 6.58 ms (±0.97) | 2.15 ms (±0.12) | 0.52 × (0.50–0.60) **Infinite** | 0.82 × (0.64–0.93) **Infinite** | 0.25 × (0.23–0.28) **Infinite** | 0.33 × (0.25–0.36) **Infinite** |
-| Main thread: style recalc (all updates) (lower is better) | 0.00 ms (±0.00) | 1.33 ms (±0.12) | 0.00 ms (±0.00) | 1.12 ms (±0.08) | 16.9 ms (±1.09) | +16.9 (+15.7 to +18.7) **TanStack** | 12.7 × (10.7–14.0) **AG Grid** | +16.9 (+15.7 to +18.7) **PrimeVue** | 15.0 × (13.5–16.6) **Element Plus** |
-| Main thread: all tasks (all updates) (lower is better) | 2487 ms (±41.6) | 555 ms (±29.5) | 3471 ms (±42.4) | 200 ms (±10.5) | 1890 ms (±137) | 0.76 × (0.69–0.82) **Infinite** | 3.40 × (3.09–3.80) **AG Grid** | 0.54 × (0.50–0.59) **Infinite** | 9.46 × (8.29–10.3) **Element Plus** |
+| Update to rows painted (median of updates) (lower is better) | 470 ms (±13.3) | 86.2 ms (±7.04) | 802 ms (±17.1) | 22.4 ms (±1.43) | 366 ms (±33.8) | 0.78 × (0.70–0.89) **Infinite** | 4.24 × (3.74–4.98) **AG Grid** | 0.46 × (0.41–0.52) **Infinite** | 16.3 × (14.5–18.8) **Element Plus** |
+| Update to rows painted (worst update) (lower is better) | 732 ms (±8.39) | 103 ms (±6.20) | 965 ms (±29.6) | 34.9 ms (±5.75) | 484 ms (±23.3) | 0.66 × (0.63–0.72) **Infinite** | 4.72 × (4.39–5.22) **AG Grid** | 0.50 × (0.47–0.55) **Infinite** | 13.9 × (10.7–16.0) **Element Plus** |
+| Update to settled (median of updates) (lower is better) | 470 ms (±13.3) | 86.2 ms (±7.04) | 802 ms (±17.1) | 22.4 ms (±1.43) | 366 ms (±33.8) | 0.78 × (0.70–0.89) **Infinite** | 4.24 × (3.74–4.98) **AG Grid** | 0.46 × (0.41–0.52) **Infinite** | 16.3 × (14.5–18.8) **Element Plus** |
+| Main thread: layout (all updates) (lower is better) | 4.28 ms (±0.35) | 3.38 ms (±0.26) | 9.67 ms (±1.29) | 6.93 ms (±0.32) | 2.26 ms (±0.05) | 0.53 × (0.45–0.55) **Infinite** | 0.67 × (0.62–0.76) **Infinite** | 0.23 × (0.18–0.24) **Infinite** | 0.33 × (0.31–0.35) **Infinite** |
+| Main thread: style recalc (all updates) (lower is better) | 0.00 ms (±0.00) | 1.63 ms (±0.13) | 0.00 ms (±0.00) | 1.08 ms (±0.04) | 19.2 ms (±0.77) | +19.2 (+18.8 to +20.7) **TanStack** | 11.8 × (11.5–14.2) **AG Grid** | +19.2 (+18.8 to +20.7) **PrimeVue** | 17.8 × (16.7–19.2) **Element Plus** |
+| Main thread: all tasks (all updates) (lower is better) | 2635 ms (±52.7) | 442 ms (±34.2) | 4199 ms (±71.7) | 205 ms (±4.53) | 1981 ms (±95.5) | 0.75 × (0.69–0.80) **Infinite** | 4.48 × (4.13–5.14) **AG Grid** | 0.47 × (0.45–0.50) **Infinite** | 9.68 × (8.94–10.3) **Element Plus** |
 
 ## updates-low-sorted - 1,000,000 rows
 
@@ -169,12 +169,12 @@ Live updates, low frequency. The grid shows sorted by salary, highest first - th
 
 | Metric | TanStack median (sd) | AG Grid median (sd) | PrimeVue median (sd) | Element Plus median (sd) | Infinite median (sd) | Infinite vs TanStack | Infinite vs AG Grid | Infinite vs PrimeVue | Infinite vs Element Plus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Update to rows painted (median of updates) (lower is better) | 3847 ms (±231) | 5133 ms (±281) | 8356 ms (±267) | 660 ms (±31.2) | 536 ms (±21.7) | 0.14 × (0.13–0.15) **Infinite** | 0.10 × (0.10–0.11) **Infinite** | 0.06 × (0.06–0.07) **Infinite** | 0.81 × (0.77–0.90) **Infinite** |
-| Update to rows painted (worst update) (lower is better) | 4093 ms (±226) | 5182 ms (±334) | 8595 ms (±166) | 684 ms (±31.7) | 653 ms (±9.26) | 0.16 × (0.15–0.18) **Infinite** | 0.13 × (0.11–0.13) **Infinite** | 0.08 × (0.07–0.08) **Infinite** | 0.96 × (0.93–1.06) ≈ |
-| Update to settled (median of updates) (lower is better) | 3847 ms (±231) | 5133 ms (±281) | 8356 ms (±267) | 660 ms (±31.2) | 536 ms (±21.7) | 0.14 × (0.13–0.15) **Infinite** | 0.10 × (0.10–0.11) **Infinite** | 0.06 × (0.06–0.07) **Infinite** | 0.81 × (0.77–0.90) **Infinite** |
-| Main thread: layout (all updates) (lower is better) | 27.8 ms (±11.8) | 14.6 ms (±0.84) | 15.2 ms (±0.79) | 10.2 ms (±0.27) | 8.22 ms (±0.38) | 0.30 × (0.29–1.42) ≈ | 0.56 × (0.52–0.62) **Infinite** | 0.54 × (0.51–0.60) **Infinite** | 0.80 × (0.76–0.89) **Infinite** |
-| Main thread: style recalc (all updates) (lower is better) | 15.3 ms (±7.03) | 0.16 ms (±0.01) | 17.7 ms (±1.25) | 7.47 ms (±0.73) | 18.6 ms (±0.76) | 1.22 × (0.92–4.47) ≈ | 119 × (112–138) **AG Grid** | 1.06 × (0.98–1.22) ≈ | 2.49 × (2.16–2.77) **Element Plus** |
-| Main thread: all tasks (all updates) (lower is better) | 19906 ms (±1114) | 25988 ms (±1448) | 41875 ms (±1211) | 3499 ms (±189) | 2822 ms (±89.0) | 0.14 × (0.13–0.15) **Infinite** | 0.11 × (0.10–0.12) **Infinite** | 0.07 × (0.06–0.07) **Infinite** | 0.81 × (0.75–0.87) **Infinite** |
+| Update to rows painted (median of updates) (lower is better) | 4876 ms (±289) | 4839 ms (±220) | 10550 ms (±352) | 732 ms (±42.8) | 534 ms (±40.4) | 0.11 × (0.10–0.13) **Infinite** | 0.11 × (0.10–0.12) **Infinite** | 0.05 × (0.05–0.06) **Infinite** | 0.73 × (0.64–0.81) **Infinite** |
+| Update to rows painted (worst update) (lower is better) | 5157 ms (±398) | 5075 ms (±145) | 10940 ms (±445) | 806 ms (±41.1) | 667 ms (±36.2) | 0.13 × (0.12–0.15) **Infinite** | 0.13 × (0.13–0.15) **Infinite** | 0.06 × (0.06–0.07) **Infinite** | 0.83 × (0.80–0.96) **Infinite** |
+| Update to settled (median of updates) (lower is better) | 4876 ms (±289) | 4839 ms (±220) | 10550 ms (±352) | 732 ms (±42.8) | 534 ms (±40.4) | 0.11 × (0.10–0.13) **Infinite** | 0.11 × (0.10–0.12) **Infinite** | 0.05 × (0.05–0.06) **Infinite** | 0.73 × (0.64–0.81) **Infinite** |
+| Main thread: layout (all updates) (lower is better) | 10.9 ms (±18.4) | 16.5 ms (±1.16) | 16.5 ms (±1.46) | 12.2 ms (±0.13) | 9.97 ms (±13.7) | 0.92 × (0.20–3.74) ≈ | 0.60 × (0.55–2.46) ≈ | 0.60 × (0.51–2.45) ≈ | 0.82 × (0.79–3.32) ≈ |
+| Main thread: style recalc (all updates) (lower is better) | 10.1 ms (±18.9) | 0.13 ms (±0.01) | 20.2 ms (±1.90) | 9.74 ms (±0.65) | 22.7 ms (±0.89) | 2.25 × (0.45–4.04) ≈ | 180 × (154–201) **AG Grid** | 1.12 × (0.99–1.28) ≈ | 2.33 × (2.15–2.58) **Element Plus** |
+| Main thread: all tasks (all updates) (lower is better) | 25205 ms (±2050) | 25120 ms (±964) | 52912 ms (±1638) | 4006 ms (±193) | 2769 ms (±194) | 0.11 × (0.10–0.13) **Infinite** | 0.11 × (0.10–0.12) **Infinite** | 0.05 × (0.05–0.06) **Infinite** | 0.69 × (0.62–0.77) **Infinite** |
 
 ## updates-low-filtered - 1,000,000 rows
 
@@ -182,12 +182,12 @@ Live updates, low frequency. The grid shows filtered to a salary of at least 115
 
 | Metric | TanStack median (sd) | AG Grid median (sd) | PrimeVue median (sd) | Element Plus median (sd) | Infinite median (sd) | Infinite vs TanStack | Infinite vs AG Grid | Infinite vs PrimeVue | Infinite vs Element Plus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Update to rows painted (median of updates) (lower is better) | 1363 ms (±34.3) | 244 ms (±5.57) | 563 ms (±22.7) | 46.9 ms (±1.22) | 282 ms (±11.8) | 0.21 × (0.20–0.22) **Infinite** | 1.16 × (1.11–1.25) **AG Grid** | 0.50 × (0.46–0.54) **Infinite** | 6.01 × (5.69–6.53) **Element Plus** |
-| Update to rows painted (worst update) (lower is better) | 1524 ms (±37.1) | 259 ms (±3.25) | 692 ms (±21.1) | 55.9 ms (±1.39) | 379 ms (±18.2) | 0.25 × (0.24–0.27) **Infinite** | 1.47 × (1.41–1.59) **AG Grid** | 0.55 × (0.52–0.59) **Infinite** | 6.79 × (6.44–7.35) **Element Plus** |
-| Update to settled (median of updates) (lower is better) | 1363 ms (±34.3) | 244 ms (±5.57) | 563 ms (±22.7) | 46.9 ms (±1.22) | 282 ms (±11.8) | 0.21 × (0.20–0.22) **Infinite** | 1.16 × (1.11–1.25) **AG Grid** | 0.50 × (0.46–0.54) **Infinite** | 6.01 × (5.69–6.53) **Element Plus** |
-| Main thread: layout (all updates) (lower is better) | 4.49 ms (±0.44) | 3.90 ms (±0.19) | 9.50 ms (±0.37) | 6.20 ms (±0.51) | 3.95 ms (±0.33) | 0.88 × (0.77–1.04) ≈ | 1.01 × (0.97–1.20) ≈ | 0.42 × (0.39–0.49) **Infinite** | 0.64 × (0.61–0.75) **Infinite** |
-| Main thread: style recalc (all updates) (lower is better) | 1.32 ms (±0.15) | 2.73 ms (±0.20) | 7.03 ms (±0.18) | 1.35 ms (±0.11) | 17.6 ms (±1.05) | 13.3 × (11.3–15.1) **TanStack** | 6.42 × (5.59–7.15) **AG Grid** | 2.50 × (2.36–2.78) **PrimeVue** | 13.0 × (11.2–14.4) **Element Plus** |
-| Main thread: all tasks (all updates) (lower is better) | 6306 ms (±171) | 1494 ms (±27.3) | 2960 ms (±121) | 337 ms (±5.37) | 1589 ms (±72.6) | 0.25 × (0.23–0.27) **Infinite** | 1.06 × (0.99–1.13) ≈ | 0.54 × (0.50–0.57) **Infinite** | 4.71 × (4.39–4.99) **Element Plus** |
+| Update to rows painted (median of updates) (lower is better) | 1618 ms (±35.7) | 285 ms (±8.76) | 651 ms (±14.4) | 40.3 ms (±1.24) | 272 ms (±7.69) | 0.17 × (0.16–0.18) **Infinite** | 0.95 × (0.90–1.00) ≈ | 0.42 × (0.41–0.44) **Infinite** | 6.74 × (6.46–7.14) **Element Plus** |
+| Update to rows painted (worst update) (lower is better) | 1701 ms (±40.6) | 293 ms (±17.3) | 799 ms (±18.3) | 49.6 ms (±1.16) | 382 ms (±24.0) | 0.22 × (0.22–0.25) **Infinite** | 1.30 × (1.16–1.48) **AG Grid** | 0.48 × (0.46–0.54) **Infinite** | 7.69 × (7.43–8.72) **Element Plus** |
+| Update to settled (median of updates) (lower is better) | 1618 ms (±35.7) | 285 ms (±8.76) | 651 ms (±14.4) | 40.3 ms (±1.24) | 272 ms (±7.69) | 0.17 × (0.16–0.18) **Infinite** | 0.95 × (0.90–1.00) ≈ | 0.42 × (0.41–0.44) **Infinite** | 6.74 × (6.46–7.14) **Element Plus** |
+| Main thread: layout (all updates) (lower is better) | 4.11 ms (±0.25) | 4.41 ms (±0.21) | 12.1 ms (±0.44) | 6.03 ms (±0.58) | 4.63 ms (±0.18) | 1.13 × (0.99–1.18) ≈ | 1.05 × (0.99–1.16) ≈ | 0.38 × (0.35–0.40) **Infinite** | 0.77 × (0.64–0.80) **Infinite** |
+| Main thread: style recalc (all updates) (lower is better) | 1.31 ms (±0.13) | 3.14 ms (±0.24) | 7.70 ms (±0.20) | 1.36 ms (±0.09) | 21.0 ms (±1.52) | 16.1 × (13.6–18.2) **TanStack** | 6.71 × (6.01–7.85) **AG Grid** | 2.73 × (2.54–3.04) **PrimeVue** | 15.4 × (13.8–17.1) **Element Plus** |
+| Main thread: all tasks (all updates) (lower is better) | 7253 ms (±134) | 1738 ms (±49.8) | 3407 ms (±31.9) | 308 ms (±4.73) | 1558 ms (±38.8) | 0.21 × (0.21–0.23) **Infinite** | 0.90 × (0.85–0.94) **Infinite** | 0.46 × (0.45–0.48) **Infinite** | 5.06 × (4.96–5.32) **Element Plus** |
 
 ## updates-low-grouped - 1,000,000 rows
 
@@ -195,12 +195,12 @@ Live updates, low frequency. The grid shows grouped by department (10 collapsed 
 
 | Metric | TanStack median (sd) | Infinite median (sd) | Infinite vs TanStack |
 |---|---:|---:|---:|
-| Update to rows painted (median of updates) (lower is better) | 1869 ms (±37.7) | 840 ms (±17.5) | 0.45 × (0.43–0.47) **Infinite** |
-| Update to rows painted (worst update) (lower is better) | 2203 ms (±37.3) | 993 ms (±21.0) | 0.45 × (0.44–0.47) **Infinite** |
-| Update to settled (median of updates) (lower is better) | 1869 ms (±37.7) | 840 ms (±17.5) | 0.45 × (0.43–0.47) **Infinite** |
-| Main thread: layout (all updates) (lower is better) | 2.23 ms (±0.16) | 1.23 ms (±0.04) | 0.55 × (0.49–0.60) **Infinite** |
-| Main thread: style recalc (all updates) (lower is better) | 0.00 ms (±0.00) | 10.8 ms (±0.64) | +10.8 (+9.80 to +11.4) **TanStack** |
-| Main thread: all tasks (all updates) (lower is better) | 9725 ms (±193) | 4406 ms (±180) | 0.45 × (0.43–0.48) **Infinite** |
+| Update to rows painted (median of updates) (lower is better) | 1866 ms (±21.4) | 1014 ms (±39.8) | 0.54 × (0.50–0.56) **Infinite** |
+| Update to rows painted (worst update) (lower is better) | 2286 ms (±49.1) | 1225 ms (±31.8) | 0.54 × (0.51–0.56) **Infinite** |
+| Update to settled (median of updates) (lower is better) | 1866 ms (±21.4) | 1014 ms (±39.8) | 0.54 × (0.50–0.56) **Infinite** |
+| Main thread: layout (all updates) (lower is better) | 2.23 ms (±0.09) | 1.17 ms (±0.04) | 0.52 × (0.50–0.57) **Infinite** |
+| Main thread: style recalc (all updates) (lower is better) | 0.00 ms (±0.00) | 12.0 ms (±0.43) | +12.0 (+11.6 to +12.5) **TanStack** |
+| Main thread: all tasks (all updates) (lower is better) | 9857 ms (±162) | 5415 ms (±261) | 0.55 × (0.51–0.57) **Infinite** |
 
 ## updates-high - 1,000,000 rows
 
@@ -208,15 +208,15 @@ Live updates, high frequency. The grid shows the rows in the order of the data. 
 
 | Metric | TanStack median (sd) | AG Grid median (sd) | PrimeVue median (sd) | Element Plus median (sd) | Infinite median (sd) | Infinite vs TanStack | Infinite vs AG Grid | Infinite vs PrimeVue | Infinite vs Element Plus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Lag at the end: last update to painted (lower is better) | 590 ms (±29.4) | 175 ms (±19.1) | 973 ms (±69.6) | 26.1 ms (±1.07) | 499 ms (±140) | 0.85 × (0.58–1.15) ≈ | 2.85 × (1.91–3.87) **AG Grid** | 0.51 × (0.35–0.70) **Infinite** | 19.1 × (13.1–26.0) **Element Plus** |
-| Update delay, p95 (lower is better) | 552 ms (±13.3) | 97.8 ms (±5.87) | 673 ms (±15.5) | 16.2 ms (±1.76) | 384 ms (±18.9) | 0.69 × (0.63–0.72) **Infinite** | 3.92 × (3.50–4.08) **AG Grid** | 0.57 × (0.51–0.59) **Infinite** | 23.6 × (20.4–26.8) **Element Plus** |
-| Frames committed per second (higher is better) | 1.75 fps (±0.01) | 9.63 fps (±0.44) | 1.21 fps (±0.02) | 57.4 fps (±0.32) | 2.68 fps (±0.08) | 1.53 × (1.47–1.59) **Infinite** | 0.28 × (0.27–0.31) **AG Grid** | 2.21 × (2.13–2.30) **Infinite** | 0.05 × (0.04–0.05) **Element Plus** |
-| Gap between frames, p95 (lower is better) | 954 ms (±14.8) | 139 ms (±11.0) | 1335 ms (±15.0) | 29.5 ms (±0.90) | 477 ms (±17.0) | 0.50 × (0.48–0.53) **Infinite** | 3.44 × (2.95–3.64) **AG Grid** | 0.36 × (0.34–0.38) **Infinite** | 16.2 × (15.3–17.1) **Element Plus** |
-| Longest gap between frames (lower is better) | 1112 ms (±16.4) | 221 ms (±7.17) | 1548 ms (±14.9) | 87.5 ms (±34.3) | 489 ms (±16.6) | 0.44 × (0.43–0.46) **Infinite** | 2.21 × (2.12–2.39) **AG Grid** | 0.32 × (0.31–0.33) **Infinite** | 5.58 × (3.41–6.91) **Element Plus** |
-| Long tasks: total blocking time (lower is better) | 4119 ms (±29.4) | 2099 ms (±87.8) | 4602 ms (±69.6) | 42.8 ms (±33.3) | 3802 ms (±138) | 0.92 × (0.88–0.97) **Infinite** | 1.81 × (1.67–1.90) **AG Grid** | 0.83 × (0.79–0.86) **Infinite** | 88.9 × (41.7–198) **Element Plus** |
-| Main thread: layout (lower is better) | 5.57 ms (±0.14) | 20.7 ms (±0.65) | 9.87 ms (±0.31) | 153 ms (±5.06) | 5.12 ms (±0.07) | 0.92 × (0.88–0.94) **Infinite** | 0.25 × (0.24–0.26) **Infinite** | 0.52 × (0.50–0.54) **Infinite** | 0.03 × (0.03–0.03) **Infinite** |
-| Main thread: style recalc (lower is better) | 0.00 ms (±0.00) | 10.7 ms (±0.41) | 0.00 ms (±0.00) | 23.0 ms (±1.31) | 37.6 ms (±3.49) | +37.6 (+37.1 to +45.3) **TanStack** | 3.50 × (3.44–4.22) **AG Grid** | +37.6 (+37.1 to +45.3) **PrimeVue** | 1.63 × (1.47–1.97) **Element Plus** |
-| Main thread: all tasks (lower is better) | 4570 ms (±26.6) | 4155 ms (±19.4) | 4954 ms (±69.6) | 2578 ms (±82.8) | 4480 ms (±140) | 0.98 × (0.94–1.02) ≈ | 1.08 × (1.04–1.12) **AG Grid** | 0.90 × (0.87–0.94) **Infinite** | 1.74 × (1.65–1.81) **Element Plus** |
+| Lag at the end: last update to painted (lower is better) | 792 ms (±55.4) | 144 ms (±15.2) | 1356 ms (±291) | 27.4 ms (±1.53) | 505 ms (±46.5) | 0.64 × (0.55–0.72) **Infinite** | 3.50 × (3.08–4.13) **AG Grid** | 0.37 × (0.33–0.63) **Infinite** | 18.5 × (16.4–21.0) **Element Plus** |
+| Update delay, p95 (lower is better) | 612 ms (±8.67) | 117 ms (±25.5) | 774 ms (±50.3) | 19.6 ms (±2.40) | 344 ms (±42.3) | 0.56 × (0.55–0.70) **Infinite** | 2.93 × (2.38–4.77) **AG Grid** | 0.44 × (0.40–0.55) **Infinite** | 17.5 × (14.8–22.1) **Element Plus** |
+| Frames committed per second (higher is better) | 1.68 fps (±0.02) | 11.4 fps (±1.12) | 1.02 fps (±0.07) | 56.4 fps (±0.58) | 3.11 fps (±0.38) | 1.85 × (1.44–1.90) **Infinite** | 0.27 × (0.21–0.32) **AG Grid** | 3.05 × (2.36–3.35) **Infinite** | 0.06 × (0.04–0.06) **Element Plus** |
+| Gap between frames, p95 (lower is better) | 1039 ms (±13.3) | 153 ms (±16.2) | 1539 ms (±111) | 30.4 ms (±0.55) | 456 ms (±44.3) | 0.44 × (0.43–0.51) **Infinite** | 2.99 × (2.56–3.55) **AG Grid** | 0.30 × (0.26–0.35) **Infinite** | 15.0 × (14.3–17.6) **Element Plus** |
+| Longest gap between frames (lower is better) | 1224 ms (±20.7) | 220 ms (±53.6) | 1728 ms (±111) | 160 ms (±12.8) | 494 ms (±45.5) | 0.40 × (0.37–0.45) **Infinite** | 2.24 × (1.53–2.77) **AG Grid** | 0.29 × (0.24–0.32) **Infinite** | 3.08 × (2.62–3.47) **Element Plus** |
+| Long tasks: total blocking time (lower is better) | 4321 ms (±55.3) | 1729 ms (±249) | 5035 ms (±281) | 106 ms (±14.9) | 3705 ms (±117) | 0.86 × (0.84–0.91) **Infinite** | 2.14 × (1.80–2.49) **AG Grid** | 0.74 × (0.72–0.85) **Infinite** | 34.9 × (27.1–37.4) **Element Plus** |
+| Main thread: layout (lower is better) | 6.23 ms (±0.18) | 27.0 ms (±2.83) | 10.2 ms (±0.99) | 183 ms (±18.3) | 5.76 ms (±0.52) | 0.92 × (0.77–0.94) **Infinite** | 0.21 × (0.16–0.25) **Infinite** | 0.57 × (0.45–0.63) **Infinite** | 0.03 × (0.02–0.03) **Infinite** |
+| Main thread: style recalc (lower is better) | 0.00 ms (±0.00) | 12.4 ms (±1.15) | 0.00 ms (±0.00) | 30.7 ms (±5.29) | 49.2 ms (±4.36) | +49.2 (+41.3 to +49.9) **TanStack** | 3.97 × (3.14–4.51) **AG Grid** | +49.2 (+41.3 to +49.9) **PrimeVue** | 1.60 × (1.10–1.81) **Element Plus** |
+| Main thread: all tasks (lower is better) | 4773 ms (±56.2) | 4123 ms (±15.6) | 5351 ms (±291) | 2980 ms (±170) | 4505 ms (±84.3) | 0.94 × (0.92–0.97) **Infinite** | 1.09 × (1.07–1.13) **AG Grid** | 0.84 × (0.82–0.95) **Infinite** | 1.51 × (1.39–1.59) **Element Plus** |
 
 ## updates-high-sorted - 1,000,000 rows
 
@@ -224,15 +224,15 @@ Live updates, high frequency. The grid shows sorted by salary, highest first - t
 
 | Metric | TanStack median (sd) | AG Grid median (sd) | PrimeVue median (sd) | Element Plus median (sd) | Infinite median (sd) | Infinite vs TanStack | Infinite vs AG Grid | Infinite vs PrimeVue | Infinite vs Element Plus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Lag at the end: last update to painted (lower is better) | 6982 ms (±711) | 5641 ms (±401) | 12485 ms (±482) | 1205 ms (±106) | 879 ms (±46.2) | 0.13 × (0.11–0.14) **Infinite** | 0.16 × (0.14–0.18) **Infinite** | 0.07 × (0.07–0.08) **Infinite** | 0.73 × (0.66–0.85) **Infinite** |
-| Update delay, p95 (lower is better) | 3544 ms (±184) | 4527 ms (±255) | 8081 ms (±177) | 618 ms (±14.1) | 564 ms (±11.5) | 0.16 × (0.15–0.17) **Infinite** | 0.12 × (0.12–0.13) **Infinite** | 0.07 × (0.07–0.07) **Infinite** | 0.91 × (0.89–0.94) **Infinite** |
-| Frames committed per second (higher is better) | 0.18 fps (±0.01) | 0.10 fps (±0.00) | 0.06 fps (±0.00) | 1.35 fps (±0.03) | 1.85 fps (±0.02) | 10.2 × (9.45–10.9) **Infinite** | 17.8 × (17.1–18.8) **Infinite** | 30.5 × (29.9–32.3) **Infinite** | 1.37 × (1.33–1.40) **Infinite** |
-| Gap between frames, p95 (lower is better) | 7129 ms (±327) | 9621 ms (±401) | 16465 ms (±482) | 1165 ms (±16.6) | 684 ms (±12.7) | 0.10 × (0.09–0.10) **Infinite** | 0.07 × (0.07–0.07) **Infinite** | 0.04 × (0.04–0.04) **Infinite** | 0.59 × (0.58–0.60) **Infinite** |
-| Longest gap between frames (lower is better) | 7312 ms (±326) | 9621 ms (±401) | 16465 ms (±482) | 1385 ms (±41.3) | 708 ms (±24.3) | 0.10 × (0.10–0.11) **Infinite** | 0.07 × (0.07–0.08) **Infinite** | 0.04 × (0.04–0.05) **Infinite** | 0.51 × (0.50–0.55) **Infinite** |
-| Long tasks: total blocking time (lower is better) | 10812 ms (±711) | 9521 ms (±401) | 16365 ms (±482) | 4784 ms (±106) | 4316 ms (±46.1) | 0.40 × (0.37–0.43) **Infinite** | 0.45 × (0.43–0.47) **Infinite** | 0.26 × (0.25–0.27) **Infinite** | 0.90 × (0.88–0.94) **Infinite** |
-| Main thread: layout (lower is better) | 3.60 ms (±0.35) | 6.71 ms (±0.64) | 6.58 ms (±0.05) | 17.6 ms (±0.59) | 14.1 ms (±3.94) | 3.93 × (3.36–6.37) **TanStack** | 2.11 × (1.89–3.41) **AG Grid** | 2.15 × (2.11–3.48) **PrimeVue** | 0.80 × (0.77–1.30) ≈ |
-| Main thread: style recalc (lower is better) | 2.20 ms (±0.25) | 0.03 ms (±0.00) | 4.26 ms (±0.39) | 12.0 ms (±0.44) | 31.2 ms (±4.39) | 14.2 × (13.4–18.6) **TanStack** | 1116 × (976–1458) **AG Grid** | 7.33 × (6.22–9.59) **PrimeVue** | 2.60 × (2.52–3.39) **Element Plus** |
-| Main thread: all tasks (lower is better) | 10963 ms (±620) | 9622 ms (±401) | 16479 ms (±482) | 5280 ms (±130) | 4860 ms (±46.3) | 0.44 × (0.41–0.47) **Infinite** | 0.51 × (0.48–0.53) **Infinite** | 0.29 × (0.28–0.30) **Infinite** | 0.92 × (0.91–0.97) **Infinite** |
+| Lag at the end: last update to painted (lower is better) | 4932 ms (±2221) | 6855 ms (±934) | 16040 ms (±2280) | 1274 ms (±111) | 821 ms (±317) | 0.17 × (0.08–0.27) **Infinite** | 0.12 × (0.07–0.20) **Infinite** | 0.05 × (0.03–0.08) **Infinite** | 0.64 × (0.37–1.06) ≈ |
+| Update delay, p95 (lower is better) | 4464 ms (±1191) | 5041 ms (±464) | 9797 ms (±1107) | 764 ms (±132) | 614 ms (±44.5) | 0.14 × (0.09–0.16) **Infinite** | 0.12 × (0.11–0.15) **Infinite** | 0.06 × (0.05–0.07) **Infinite** | 0.80 × (0.59–0.91) **Infinite** |
+| Frames committed per second (higher is better) | 0.11 fps (±0.02) | 0.09 fps (±0.01) | 0.05 fps (±0.00) | 1.13 fps (±0.17) | 1.80 fps (±0.24) | 16.0 × (11.7–24.3) **Infinite** | 19.5 × (14.2–20.5) **Infinite** | 35.9 × (26.3–44.9) **Infinite** | 1.58 × (1.16–2.35) **Infinite** |
+| Gap between frames, p95 (lower is better) | 8912 ms (±2221) | 10835 ms (±934) | 20020 ms (±2280) | 1458 ms (±272) | 755 ms (±146) | 0.08 × (0.06–0.12) **Infinite** | 0.07 × (0.06–0.10) **Infinite** | 0.04 × (0.03–0.05) **Infinite** | 0.52 × (0.37–0.72) **Infinite** |
+| Longest gap between frames (lower is better) | 8912 ms (±2221) | 10835 ms (±934) | 20020 ms (±2280) | 1684 ms (±247) | 785 ms (±153) | 0.09 × (0.06–0.12) **Infinite** | 0.07 × (0.07–0.10) **Infinite** | 0.04 × (0.03–0.06) **Infinite** | 0.47 × (0.35–0.66) **Infinite** |
+| Long tasks: total blocking time (lower is better) | 8812 ms (±2221) | 10735 ms (±934) | 19920 ms (±2280) | 4938 ms (±118) | 4252 ms (±343) | 0.48 × (0.32–0.55) **Infinite** | 0.40 × (0.37–0.48) **Infinite** | 0.21 × (0.17–0.25) **Infinite** | 0.86 × (0.80–0.99) **Infinite** |
+| Main thread: layout (lower is better) | 2.68 ms (±9.84) | 7.56 ms (±0.83) | 8.87 ms (±0.45) | 17.9 ms (±1.43) | 15.5 ms (±0.77) | 5.79 × (0.63–6.59) ≈ | 2.05 × (1.70–2.21) **AG Grid** | 1.75 × (1.55–1.90) **PrimeVue** | 0.87 × (0.79–1.06) ≈ |
+| Main thread: style recalc (lower is better) | 2.06 ms (±12.5) | 0.03 ms (±0.00) | 5.36 ms (±0.56) | 13.3 ms (±0.44) | 34.2 ms (±2.32) | 16.6 × (1.15–23.0) **TanStack** | 1315 × (1093–1495) **AG Grid** | 6.37 × (5.18–6.76) **PrimeVue** | 2.57 × (2.32–2.75) **Element Plus** |
+| Main thread: all tasks (lower is better) | 8913 ms (±2297) | 10838 ms (±934) | 20053 ms (±2282) | 5429 ms (±109) | 4802 ms (±318) | 0.54 × (0.35–0.60) **Infinite** | 0.44 × (0.41–0.53) **Infinite** | 0.24 × (0.19–0.27) **Infinite** | 0.88 × (0.82–0.98) **Infinite** |
 
 ## updates-high-filtered - 1,000,000 rows
 
@@ -240,15 +240,15 @@ Live updates, high frequency. The grid shows filtered to a salary of at least 11
 
 | Metric | TanStack median (sd) | AG Grid median (sd) | PrimeVue median (sd) | Element Plus median (sd) | Infinite median (sd) | Infinite vs TanStack | Infinite vs AG Grid | Infinite vs PrimeVue | Infinite vs Element Plus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Lag at the end: last update to painted (lower is better) | 1027 ms (±604) | 409 ms (±66.1) | 633 ms (±144) | 56.0 ms (±12.4) | 383 ms (±73.4) | 0.37 × (0.16–0.43) **Infinite** | 0.94 × (0.65–1.25) ≈ | 0.61 × (0.40–0.70) **Infinite** | 6.84 × (4.89–10.0) **Element Plus** |
-| Update delay, p95 (lower is better) | 1371 ms (±9.96) | 257 ms (±6.89) | 550 ms (±18.8) | 39.1 ms (±1.11) | 290 ms (±8.08) | 0.21 × (0.20–0.22) **Infinite** | 1.13 × (1.07–1.17) **AG Grid** | 0.53 × (0.49–0.54) **Infinite** | 7.41 × (7.15–7.81) **Element Plus** |
-| Frames committed per second (higher is better) | 0.60 fps (±0.01) | 3.65 fps (±0.06) | 1.52 fps (±0.04) | 24.9 fps (±0.26) | 3.44 fps (±0.06) | 5.73 × (5.45–5.88) **Infinite** | 0.94 × (0.92–0.97) **AG Grid** | 2.27 × (2.23–2.42) **Infinite** | 0.14 × (0.14–0.14) **Element Plus** |
-| Gap between frames, p95 (lower is better) | 2363 ms (±46.6) | 429 ms (±33.3) | 1070 ms (±25.8) | 45.9 ms (±1.74) | 387 ms (±8.24) | 0.16 × (0.16–0.17) **Infinite** | 0.90 × (0.82–0.99) **Infinite** | 0.36 × (0.35–0.38) **Infinite** | 8.45 × (8.06–8.88) **Element Plus** |
-| Longest gap between frames (lower is better) | 2456 ms (±30.9) | 494 ms (±9.61) | 1284 ms (±30.0) | 102 ms (±3.98) | 398 ms (±12.7) | 0.16 × (0.16–0.17) **Infinite** | 0.81 × (0.78–0.84) **Infinite** | 0.31 × (0.30–0.33) **Infinite** | 3.91 × (3.65–4.13) **Element Plus** |
-| Long tasks: total blocking time (lower is better) | 4807 ms (±581) | 3536 ms (±66.0) | 4212 ms (±144) | 35.3 ms (±21.4) | 3512 ms (±72.6) | 0.73 × (0.58–0.74) **Infinite** | 0.99 × (0.96–1.03) ≈ | 0.83 × (0.77–0.85) **Infinite** | 99.4 × (43.1–112) **Element Plus** |
-| Main thread: layout (lower is better) | 2.36 ms (±0.33) | 11.6 ms (±3.86) | 14.9 ms (±2.77) | 82.9 ms (±2.74) | 10.2 ms (±0.30) | 4.33 × (3.34–4.58) **TanStack** | 0.89 × (0.50–0.92) **Infinite** | 0.69 × (0.48–0.71) **Infinite** | 0.12 × (0.11–0.13) **Infinite** |
-| Main thread: style recalc (lower is better) | 0.94 ms (±0.06) | 5.77 ms (±0.20) | 9.10 ms (±0.62) | 13.8 ms (±0.98) | 47.2 ms (±0.36) | 50.1 × (45.4–52.4) **TanStack** | 8.18 × (7.77–8.47) **AG Grid** | 5.18 × (4.65–5.46) **PrimeVue** | 3.41 × (2.96–3.49) **Element Plus** |
-| Main thread: all tasks (lower is better) | 5008 ms (±609) | 4390 ms (±66.3) | 4614 ms (±144) | 4029 ms (±12.7) | 4367 ms (±73.7) | 0.87 × (0.69–0.89) **Infinite** | 0.99 × (0.96–1.02) ≈ | 0.95 × (0.89–0.96) **Infinite** | 1.08 × (1.06–1.10) **Element Plus** |
+| Lag at the end: last update to painted (lower is better) | 1642 ms (±46.2) | 454 ms (±75.5) | 727 ms (±295) | 64.1 ms (±9.21) | 423 ms (±82.5) | 0.26 × (0.16–0.29) **Infinite** | 0.93 × (0.58–1.25) ≈ | 0.58 × (0.32–0.70) **Infinite** | 6.60 × (4.11–8.10) **Element Plus** |
+| Update delay, p95 (lower is better) | 1559 ms (±14.2) | 376 ms (±27.1) | 628 ms (±9.36) | 35.7 ms (±1.16) | 286 ms (±6.77) | 0.18 × (0.18–0.19) **Infinite** | 0.76 × (0.67–0.81) **Infinite** | 0.46 × (0.43–0.46) **Infinite** | 8.01 × (7.52–8.29) **Element Plus** |
+| Frames committed per second (higher is better) | 0.53 fps (±0.00) | 3.16 fps (±0.05) | 1.30 fps (±0.03) | 27.8 fps (±0.57) | 3.85 fps (±0.12) | 7.21 × (6.72–7.33) **Infinite** | 1.22 × (1.13–1.24) **Infinite** | 2.95 × (2.76–3.02) **Infinite** | 0.14 × (0.13–0.14) **Element Plus** |
+| Gap between frames, p95 (lower is better) | 2722 ms (±9.29) | 554 ms (±14.1) | 1243 ms (±27.1) | 46.1 ms (±4.45) | 391 ms (±6.26) | 0.14 × (0.14–0.15) **Infinite** | 0.71 × (0.67–0.72) **Infinite** | 0.31 × (0.31–0.33) **Infinite** | 8.47 × (7.46–9.48) **Element Plus** |
+| Longest gap between frames (lower is better) | 2834 ms (±7.39) | 586 ms (±23.6) | 1438 ms (±7.02) | 89.1 ms (±3.75) | 396 ms (±10.6) | 0.14 × (0.14–0.15) **Infinite** | 0.68 × (0.63–0.71) **Infinite** | 0.28 × (0.27–0.29) **Infinite** | 4.45 × (4.15–4.72) **Element Plus** |
+| Long tasks: total blocking time (lower is better) | 5422 ms (±46.3) | 3682 ms (±75.5) | 4356 ms (±268) | 35.6 ms (±7.09) | 3427 ms (±78.6) | 0.63 × (0.61–0.65) **Infinite** | 0.93 × (0.90–0.96) **Infinite** | 0.79 × (0.71–0.81) **Infinite** | 96.2 × (67.7–104) **Element Plus** |
+| Main thread: layout (lower is better) | 2.41 ms (±0.26) | 11.8 ms (±0.18) | 14.8 ms (±1.24) | 120 ms (±1.29) | 11.5 ms (±0.48) | 4.75 × (3.96–5.04) **TanStack** | 0.98 × (0.88–1.00) **Infinite** | 0.78 × (0.65–0.79) **Infinite** | 0.10 × (0.09–0.10) **Infinite** |
+| Main thread: style recalc (lower is better) | 1.01 ms (±0.02) | 5.03 ms (±0.12) | 9.09 ms (±0.48) | 21.0 ms (±0.59) | 60.2 ms (±1.71) | 59.7 × (55.7–61.1) **TanStack** | 12.0 × (11.1–12.3) **AG Grid** | 6.62 × (6.07–7.10) **PrimeVue** | 2.86 × (2.70–2.99) **Element Plus** |
+| Main thread: all tasks (lower is better) | 5624 ms (±46.2) | 4437 ms (±75.1) | 4708 ms (±295) | 4042 ms (±9.24) | 4407 ms (±83.1) | 0.78 × (0.75–0.79) **Infinite** | 0.99 × (0.96–1.02) ≈ | 0.94 × (0.84–0.96) **Infinite** | 1.09 × (1.05–1.10) **Element Plus** |
 
 ## updates-high-grouped - 1,000,000 rows
 
@@ -256,12 +256,12 @@ Live updates, high frequency. The grid shows grouped by department (10 collapsed
 
 | Metric | TanStack median (sd) | Infinite median (sd) | Infinite vs TanStack |
 |---|---:|---:|---:|
-| Lag at the end: last update to painted (lower is better) | 3492 ms (±744) | 1256 ms (±79.6) | 0.36 × (0.32–0.67) **Infinite** |
-| Update delay, p95 (lower is better) | 1848 ms (±50.3) | 815 ms (±11.5) | 0.44 × (0.42–0.45) **Infinite** |
-| Frames committed per second (higher is better) | 0.40 fps (±0.03) | 1.15 fps (±0.02) | 2.88 × (2.82–3.35) **Infinite** |
-| Gap between frames, p95 (lower is better) | 3678 ms (±131) | 998 ms (±15.5) | 0.27 × (0.26–0.28) **Infinite** |
-| Longest gap between frames (lower is better) | 3879 ms (±101) | 1008 ms (±17.2) | 0.26 × (0.25–0.27) **Infinite** |
-| Long tasks: total blocking time (lower is better) | 7271 ms (±721) | 4910 ms (±75.5) | 0.68 × (0.65–0.86) **Infinite** |
-| Main thread: layout (lower is better) | 1.12 ms (±0.15) | 1.48 ms (±0.06) | 1.33 × (1.23–1.82) **TanStack** |
-| Main thread: style recalc (lower is better) | 0.00 ms (±0.00) | 11.4 ms (±7.40) | +11.4 (+11.2 to +27.9) **TanStack** |
-| Main thread: all tasks (lower is better) | 7473 ms (±744) | 5239 ms (±81.4) | 0.70 × (0.68–0.89) **Infinite** |
+| Lag at the end: last update to painted (lower is better) | 3401 ms (±93.0) | 1393 ms (±176) | 0.41 × (0.32–0.46) **Infinite** |
+| Update delay, p95 (lower is better) | 1811 ms (±39.9) | 1132 ms (±110) | 0.63 × (0.53–0.67) **Infinite** |
+| Frames committed per second (higher is better) | 0.41 fps (±0.01) | 0.93 fps (±0.03) | 2.29 × (2.21–2.42) **Infinite** |
+| Gap between frames, p95 (lower is better) | 3602 ms (±70.2) | 1294 ms (±83.1) | 0.36 × (0.31–0.37) **Infinite** |
+| Longest gap between frames (lower is better) | 3799 ms (±77.0) | 1323 ms (±81.3) | 0.35 × (0.30–0.36) **Infinite** |
+| Long tasks: total blocking time (lower is better) | 7180 ms (±93.0) | 5097 ms (±176) | 0.71 × (0.67–0.74) **Infinite** |
+| Main thread: layout (lower is better) | 1.23 ms (±0.02) | 1.15 ms (±0.03) | 0.94 × (0.91–0.97) **Infinite** |
+| Main thread: style recalc (lower is better) | 0.00 ms (±0.00) | 11.0 ms (±0.12) | +11.0 (+10.8 to +11.1) **TanStack** |
+| Main thread: all tasks (lower is better) | 7382 ms (±93.1) | 5374 ms (±94.6) | 0.73 × (0.72–0.75) **Infinite** |
