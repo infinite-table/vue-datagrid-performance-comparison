@@ -1,6 +1,2076 @@
 [
   {
     "versions": {
+      "tanstack": "9.3.3",
+      "ag-grid": "37.0.0",
+      "primevue": "4.5.5",
+      "element-plus": "2.14.10",
+      "infinite": "12.2.0"
+    },
+    "date": "2026-12-20T21:50:24.351Z",
+    "chrome": "136.0.7103.25",
+    "headless": true,
+    "runs": 5,
+    "machine": "AMD EPYC 9V74 80-Core Processor × 4",
+    "os": "Linux 7.0.0-1020-azure x64",
+    "runner": "GitHub Actions, ubuntu-24.04",
+    "metrics": {
+      "1m/mount/visibleMs": {
+        "values": {
+          "tanstack": 667.171,
+          "ag-grid": 2554.103,
+          "primevue": 975.143,
+          "element-plus": 54.873,
+          "infinite": 518.607
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/mount/settledMs": {
+        "values": {
+          "tanstack": 667.171,
+          "ag-grid": 2657.588,
+          "primevue": 975.143,
+          "element-plus": 54.873,
+          "infinite": 532.577
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/mount/layoutMs": {
+        "values": {
+          "tanstack": 3.8840000000000003,
+          "ag-grid": 6.122,
+          "primevue": 11.751,
+          "element-plus": 4.978,
+          "infinite": 3.765
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/mount/styleMs": {
+        "values": {
+          "tanstack": 2.246,
+          "ag-grid": 12.508999999999999,
+          "primevue": 8.238000000000001,
+          "element-plus": 3.1600000000000006,
+          "infinite": 9.970999999999998
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "infinite",
+          "primevue": "≈",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/mount/taskMs": {
+        "values": {
+          "tanstack": 687.489,
+          "ag-grid": 2593.0920000000006,
+          "primevue": 1035.9000000000003,
+          "element-plus": 56.697999999999915,
+          "infinite": 568.0830000000001
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/mount/memoryMB": {
+        "values": {
+          "tanstack": 302.6652841567993,
+          "ag-grid": 658.7501573562622,
+          "primevue": 21.74377727508545,
+          "element-plus": 2.7805700302124023,
+          "infinite": 90.89005851745605
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "primevue",
+          "element-plus": "element-plus"
+        },
+        "unit": "MB",
+        "better": "lower"
+      },
+      "1m/mount/heapMB": {
+        "values": {
+          "tanstack": 287.40478897094727,
+          "ag-grid": 658.6857414245605,
+          "primevue": 21.61199951171875,
+          "element-plus": 2.778411865234375,
+          "infinite": 90.88556671142578
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "primevue",
+          "element-plus": "element-plus"
+        },
+        "unit": "MB",
+        "better": "lower"
+      },
+      "1m/mount/buffersMB": {
+        "values": {
+          "tanstack": 15.26049518585205,
+          "ag-grid": 0.06441593170166016,
+          "primevue": 0.1371908187866211,
+          "element-plus": 0.0021581649780273438,
+          "infinite": 0.004340171813964844
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "MB",
+        "better": "lower"
+      },
+      "1m/mount/wasmMB": {
+        "values": {
+          "tanstack": 0,
+          "ag-grid": 0,
+          "primevue": 0,
+          "element-plus": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "≈",
+          "primevue": "≈",
+          "element-plus": "≈"
+        },
+        "unit": "MB",
+        "better": "lower"
+      },
+      "1m/mount/gridElements": {
+        "values": {
+          "tanstack": 352,
+          "ag-grid": 634,
+          "primevue": 1028,
+          "element-plus": 992,
+          "infinite": 608
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "",
+        "better": "lower"
+      },
+      "1m/sort-string/ascVisibleMs": {
+        "values": {
+          "tanstack": 4719.465,
+          "ag-grid": 4367.371,
+          "primevue": 11922.18,
+          "element-plus": 1117.65,
+          "infinite": 1910.581
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/ascSettledMs": {
+        "values": {
+          "tanstack": 4719.465,
+          "ag-grid": 4367.371,
+          "primevue": 11922.18,
+          "element-plus": 1117.65,
+          "infinite": 1914.33
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/descVisibleMs": {
+        "values": {
+          "tanstack": 4621.016,
+          "ag-grid": 4264.028,
+          "primevue": 11960.086,
+          "element-plus": 1101.558,
+          "infinite": 715.696
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/descSettledMs": {
+        "values": {
+          "tanstack": 4621.016,
+          "ag-grid": 4264.028,
+          "primevue": 11960.086,
+          "element-plus": 1101.558,
+          "infinite": 715.696
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/unsortVisibleMs": {
+        "values": {
+          "tanstack": 14.158,
+          "ag-grid": 176.815,
+          "primevue": 1121.22,
+          "element-plus": 33.242,
+          "infinite": 445.339
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/unsortSettledMs": {
+        "values": {
+          "tanstack": 14.158,
+          "ag-grid": 176.815,
+          "primevue": 1121.22,
+          "element-plus": 33.242,
+          "infinite": 712.741
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/ascTaskMs": {
+        "values": {
+          "tanstack": 4721.672,
+          "ag-grid": 4372.851000000001,
+          "primevue": 11944.223000000002,
+          "element-plus": 1215.3920000000003,
+          "infinite": 1958.646
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/descTaskMs": {
+        "values": {
+          "tanstack": 4622.255000000001,
+          "ag-grid": 4267.1280000000015,
+          "primevue": 11980.243999999999,
+          "element-plus": 1201.4110000000003,
+          "infinite": 711.3170000000002
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-string/unsortTaskMs": {
+        "values": {
+          "tanstack": 15.233999999999526,
+          "ag-grid": 179.70599999999948,
+          "primevue": 1141.7409999999998,
+          "element-plus": 36.09300000000015,
+          "infinite": 445.9999999999997
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/ascVisibleMs": {
+        "values": {
+          "tanstack": 3359.052,
+          "ag-grid": 3804.58,
+          "primevue": 9650.914,
+          "element-plus": 633.455,
+          "infinite": 576.449
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/ascSettledMs": {
+        "values": {
+          "tanstack": 3359.052,
+          "ag-grid": 3804.58,
+          "primevue": 9650.914,
+          "element-plus": 633.455,
+          "infinite": 579.542
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/descVisibleMs": {
+        "values": {
+          "tanstack": 3244.59,
+          "ag-grid": 3868.114,
+          "primevue": 9843.668,
+          "element-plus": 725.388,
+          "infinite": 595.236
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/descSettledMs": {
+        "values": {
+          "tanstack": 3244.59,
+          "ag-grid": 3868.114,
+          "primevue": 9843.668,
+          "element-plus": 725.388,
+          "infinite": 595.236
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/unsortVisibleMs": {
+        "values": {
+          "tanstack": 13.735,
+          "ag-grid": 167.391,
+          "primevue": 1088.963,
+          "element-plus": 32.906,
+          "infinite": 447.793
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/unsortSettledMs": {
+        "values": {
+          "tanstack": 13.735,
+          "ag-grid": 167.391,
+          "primevue": 1088.963,
+          "element-plus": 32.906,
+          "infinite": 729.954
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/ascTaskMs": {
+        "values": {
+          "tanstack": 3789.834,
+          "ag-grid": 3809.533,
+          "primevue": 9683.955,
+          "element-plus": 737.1909999999999,
+          "infinite": 617.9050000000002
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/descTaskMs": {
+        "values": {
+          "tanstack": 3245.4039999999986,
+          "ag-grid": 3871.131999999999,
+          "primevue": 9875.029999999999,
+          "element-plus": 857.383,
+          "infinite": 596.047
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/sort-number/unsortTaskMs": {
+        "values": {
+          "tanstack": 14.625999999999806,
+          "ag-grid": 170.34300000000258,
+          "primevue": 1107.1090000000013,
+          "element-plus": 35.375000000000156,
+          "infinite": 447.6629999999995
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-jump/visibleMs": {
+        "values": {
+          "tanstack": 14.715499999999999,
+          "ag-grid": 28.393,
+          "primevue": 311.5425,
+          "element-plus": 37.816,
+          "infinite": 36.0835
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-jump/visibleMaxMs": {
+        "values": {
+          "tanstack": 35.519,
+          "ag-grid": 65.982,
+          "primevue": 457.243,
+          "element-plus": 59.767,
+          "infinite": 62.261
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "≈",
+          "primevue": "infinite",
+          "element-plus": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-jump/settledMs": {
+        "values": {
+          "tanstack": 14.715499999999999,
+          "ag-grid": 28.393,
+          "primevue": 311.5425,
+          "element-plus": 37.816,
+          "infinite": 36.0835
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-jump/taskMs": {
+        "values": {
+          "tanstack": 194.60299999999987,
+          "ag-grid": 357.48700000000076,
+          "primevue": 3504.265000000001,
+          "element-plus": 492.8240000000001,
+          "infinite": 521.7109999999998
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/presentedAllPct": {
+        "values": {
+          "tanstack": 61.27946127946128,
+          "ag-grid": 49.72067039106145,
+          "primevue": 11.737089201877934,
+          "element-plus": 49.584487534626035,
+          "infinite": 79.27631578947368
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "%",
+        "better": "higher"
+      },
+      "1m/scroll-vertical/partialPct": {
+        "values": {
+          "tanstack": 38.25503355704698,
+          "ag-grid": 47.714285714285715,
+          "primevue": 79.81220657276995,
+          "element-plus": 49.03047091412742,
+          "infinite": 20.723684210526315
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/droppedPct": {
+        "values": {
+          "tanstack": 0.30120481927710846,
+          "ag-grid": 2.571428571428571,
+          "primevue": 8.450704225352112,
+          "element-plus": 1.3850415512465373,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/rafFps": {
+        "values": {
+          "tanstack": 60.003213075280804,
+          "ag-grid": 57.42057734132404,
+          "primevue": 5.2685496853505045,
+          "element-plus": 58.719077025952544,
+          "infinite": 40.32518226982386
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "fps",
+        "better": "higher"
+      },
+      "1m/scroll-vertical/p95FrameMs": {
+        "values": {
+          "tanstack": 16.700000000000728,
+          "ag-grid": 16.800000000000182,
+          "primevue": 376.6900000000001,
+          "element-plus": 16.800000000000182,
+          "infinite": 34.23000000000004
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/maxFrameMs": {
+        "values": {
+          "tanstack": 16.800000000000182,
+          "ag-grid": 83.29999999999927,
+          "primevue": 433.3000000000002,
+          "element-plus": 33.40000000000009,
+          "infinite": 133.29999999999973
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/longFramesPct": {
+        "values": {
+          "tanstack": 0,
+          "ag-grid": 1.6853932584269662,
+          "primevue": 55.55555555555556,
+          "element-plus": 2.185792349726776,
+          "infinite": 32
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/loafBlockingMs": {
+        "values": {
+          "tanstack": 0,
+          "ag-grid": 36.953,
+          "primevue": 2626.599,
+          "element-plus": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "≈",
+          "primevue": "infinite",
+          "element-plus": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/layoutMs": {
+        "values": {
+          "tanstack": 83.16900000000001,
+          "ag-grid": 397.43899999999996,
+          "primevue": 95.026,
+          "element-plus": 124.92500000000001,
+          "infinite": 73.99
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/styleMs": {
+        "values": {
+          "tanstack": 44.884,
+          "ag-grid": 119.06299999999999,
+          "primevue": 59.47999999999999,
+          "element-plus": 118.786,
+          "infinite": 221.476
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "primevue",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-vertical/taskMs": {
+        "values": {
+          "tanstack": 995.994,
+          "ag-grid": 1557.8320000000003,
+          "primevue": 3238.841,
+          "element-plus": 2503.308,
+          "infinite": 1829.0940000000003
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/presentedAllPct": {
+        "values": {
+          "tanstack": 80.28169014084507,
+          "ag-grid": 96.49122807017544,
+          "primevue": 96.72131147540983,
+          "element-plus": 80.13698630136986,
+          "infinite": 93.95973154362416
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "≈",
+          "primevue": "≈",
+          "element-plus": "infinite"
+        },
+        "unit": "%",
+        "better": "higher"
+      },
+      "1m/scroll-horizontal/partialPct": {
+        "values": {
+          "tanstack": 19.014084507042252,
+          "ag-grid": 3.508771929824561,
+          "primevue": 3.278688524590164,
+          "element-plus": 19.047619047619047,
+          "infinite": 6.0402684563758395
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "≈",
+          "primevue": "≈",
+          "element-plus": "infinite"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/droppedPct": {
+        "values": {
+          "tanstack": 0.7042253521126761,
+          "ag-grid": 0,
+          "primevue": 0,
+          "element-plus": 1.36986301369863,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "≈",
+          "primevue": "≈",
+          "element-plus": "infinite"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/rafFps": {
+        "values": {
+          "tanstack": 60.0029269720474,
+          "ag-grid": 60.00483909992741,
+          "primevue": 60.00385186016779,
+          "element-plus": 59.531290307644475,
+          "infinite": 60.003000150007516
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "≈",
+          "primevue": "≈",
+          "element-plus": "≈"
+        },
+        "unit": "fps",
+        "better": "higher"
+      },
+      "1m/scroll-horizontal/p95FrameMs": {
+        "values": {
+          "tanstack": 16.700000000000728,
+          "ag-grid": 16.700000000000728,
+          "primevue": 16.799999999999727,
+          "element-plus": 16.799999999999727,
+          "infinite": 16.700000000000728
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "≈",
+          "primevue": "≈",
+          "element-plus": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/maxFrameMs": {
+        "values": {
+          "tanstack": 16.800000000000182,
+          "ag-grid": 16.800000000000182,
+          "primevue": 16.800000000000182,
+          "element-plus": 33.29999999999973,
+          "infinite": 16.800000000000182
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "≈",
+          "primevue": "≈",
+          "element-plus": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/longFramesPct": {
+        "values": {
+          "tanstack": 0,
+          "ag-grid": 0,
+          "primevue": 0,
+          "element-plus": 0.7936507936507936,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "≈",
+          "primevue": "≈",
+          "element-plus": "≈"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/loafBlockingMs": {
+        "values": {
+          "tanstack": 0,
+          "ag-grid": 0,
+          "primevue": 0,
+          "element-plus": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "≈",
+          "primevue": "≈",
+          "element-plus": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/layoutMs": {
+        "values": {
+          "tanstack": 48.37,
+          "ag-grid": 73.83099999999999,
+          "primevue": 0,
+          "element-plus": 0,
+          "infinite": 22.126
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "primevue",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/styleMs": {
+        "values": {
+          "tanstack": 14.245,
+          "ag-grid": 35.230000000000004,
+          "primevue": 0,
+          "element-plus": 9.009,
+          "infinite": 27.533
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "infinite",
+          "primevue": "primevue",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/scroll-horizontal/taskMs": {
+        "values": {
+          "tanstack": 395.86900000000026,
+          "ag-grid": 467.5079999999996,
+          "primevue": 34.36800000000018,
+          "element-plus": 1187.5159999999998,
+          "infinite": 480.7490000000001
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "≈",
+          "primevue": "primevue",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/correctness-vertical/blankPct": {
+        "values": {
+          "tanstack": 2.278481012658228,
+          "ag-grid": 2.1875,
+          "primevue": 0,
+          "element-plus": 2.318840579710145,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "≈",
+          "element-plus": "infinite"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/correctness-vertical/wrongPct": {
+        "values": {
+          "tanstack": 0,
+          "ag-grid": 0,
+          "primevue": 0,
+          "element-plus": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "≈",
+          "primevue": "≈",
+          "element-plus": "≈"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/correctness-vertical/badFramesPct": {
+        "values": {
+          "tanstack": 11.39240506329114,
+          "ag-grid": 10.9375,
+          "primevue": 0,
+          "element-plus": 11.594202898550725,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "≈",
+          "element-plus": "infinite"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/correctness-vertical/worstFrameOkPct": {
+        "values": {
+          "tanstack": 80,
+          "ag-grid": 80,
+          "primevue": 100,
+          "element-plus": 80,
+          "infinite": 100
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "≈",
+          "element-plus": "infinite"
+        },
+        "unit": "%",
+        "better": "higher"
+      },
+      "1m/correctness-horizontal/blankPct": {
+        "values": {
+          "tanstack": 0,
+          "ag-grid": 0,
+          "primevue": 0,
+          "element-plus": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "≈",
+          "primevue": "≈",
+          "element-plus": "≈"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/correctness-horizontal/wrongPct": {
+        "values": {
+          "tanstack": 0,
+          "ag-grid": 0,
+          "primevue": 0,
+          "element-plus": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "≈",
+          "primevue": "≈",
+          "element-plus": "≈"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/correctness-horizontal/badFramesPct": {
+        "values": {
+          "tanstack": 0,
+          "ag-grid": 0,
+          "primevue": 0,
+          "element-plus": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "≈",
+          "primevue": "≈",
+          "element-plus": "≈"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/correctness-horizontal/worstFrameOkPct": {
+        "values": {
+          "tanstack": 100,
+          "ag-grid": 100,
+          "primevue": 100,
+          "element-plus": 100,
+          "infinite": 100
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "≈",
+          "primevue": "≈",
+          "element-plus": "≈"
+        },
+        "unit": "%",
+        "better": "higher"
+      },
+      "1m/visual-blank-vertical/blankFramesPct": {
+        "values": {
+          "tanstack": 14.285714285714285,
+          "ag-grid": 20,
+          "primevue": 94.52054794520548,
+          "element-plus": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "≈"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/visual-blank-vertical/blankAreaPct": {
+        "values": {
+          "tanstack": 5.734767025089606,
+          "ag-grid": 11.426374048946633,
+          "primevue": 90.07217557814111,
+          "element-plus": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "≈"
+        },
+        "unit": "%",
+        "better": "lower"
+      },
+      "1m/visual-blank-vertical/maxBlankRows": {
+        "values": {
+          "tanstack": 18,
+          "ag-grid": 18,
+          "primevue": 18,
+          "element-plus": 0,
+          "infinite": 0
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "≈"
+        },
+        "unit": "rows",
+        "better": "lower"
+      },
+      "1m/visual-blank-vertical/capturedFrames": {
+        "values": {
+          "tanstack": 62,
+          "ag-grid": 48,
+          "primevue": 73,
+          "element-plus": 49,
+          "infinite": 69
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "primevue",
+          "element-plus": "infinite"
+        },
+        "unit": "",
+        "better": "higher"
+      },
+      "1m/updates-low/visibleMs": {
+        "values": {
+          "tanstack": 477.506,
+          "ag-grid": 84.865,
+          "primevue": 834.761,
+          "element-plus": 22.957,
+          "infinite": 379.538
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low/visibleMaxMs": {
+        "values": {
+          "tanstack": 729.395,
+          "ag-grid": 100.423,
+          "primevue": 1002.096,
+          "element-plus": 35.046,
+          "infinite": 493.589
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low/settledMs": {
+        "values": {
+          "tanstack": 477.506,
+          "ag-grid": 84.865,
+          "primevue": 834.761,
+          "element-plus": 22.957,
+          "infinite": 379.538
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low/layoutMs": {
+        "values": {
+          "tanstack": 4.146999999999999,
+          "ag-grid": 3.0709999999999997,
+          "primevue": 10.267000000000001,
+          "element-plus": 9.311,
+          "infinite": 2.249
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low/styleMs": {
+        "values": {
+          "tanstack": 0,
+          "ag-grid": 1.3920000000000008,
+          "primevue": 0,
+          "element-plus": 1.1450000000000002,
+          "infinite": 19.261
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "primevue",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low/taskMs": {
+        "values": {
+          "tanstack": 2695.7509999999997,
+          "ag-grid": 437.125,
+          "primevue": 4317.915,
+          "element-plus": 209.31699999999998,
+          "infinite": 2026.519
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-sorted/visibleMs": {
+        "values": {
+          "tanstack": 4273.711,
+          "ag-grid": 4708.986,
+          "primevue": 9786.102,
+          "element-plus": 685.66,
+          "infinite": 501.844
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-sorted/visibleMaxMs": {
+        "values": {
+          "tanstack": 4632.137,
+          "ag-grid": 4844.889,
+          "primevue": 10309.205,
+          "element-plus": 753.783,
+          "infinite": 726.066
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-sorted/settledMs": {
+        "values": {
+          "tanstack": 4273.711,
+          "ag-grid": 4708.986,
+          "primevue": 9786.102,
+          "element-plus": 685.66,
+          "infinite": 501.844
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-sorted/layoutMs": {
+        "values": {
+          "tanstack": 7.464,
+          "ag-grid": 17.066000000000003,
+          "primevue": 16.653000000000002,
+          "element-plus": 12.309000000000001,
+          "infinite": 9.535000000000002
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-sorted/styleMs": {
+        "values": {
+          "tanstack": 5.589,
+          "ag-grid": 0.12099999999999958,
+          "primevue": 18.843,
+          "element-plus": 9.146,
+          "infinite": 21.595999999999997
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "≈",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-sorted/taskMs": {
+        "values": {
+          "tanstack": 23084.234,
+          "ag-grid": 24072.612,
+          "primevue": 49366.414,
+          "element-plus": 3750.963,
+          "infinite": 2702.7309999999998
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-filtered/visibleMs": {
+        "values": {
+          "tanstack": 1617.406,
+          "ag-grid": 282.088,
+          "primevue": 646.608,
+          "element-plus": 41.513,
+          "infinite": 267.972
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-filtered/visibleMaxMs": {
+        "values": {
+          "tanstack": 1685.236,
+          "ag-grid": 289.715,
+          "primevue": 779.65,
+          "element-plus": 49.637,
+          "infinite": 394.012
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-filtered/settledMs": {
+        "values": {
+          "tanstack": 1617.406,
+          "ag-grid": 282.088,
+          "primevue": 646.608,
+          "element-plus": 41.513,
+          "infinite": 267.972
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-filtered/layoutMs": {
+        "values": {
+          "tanstack": 4.363999999999999,
+          "ag-grid": 4.275,
+          "primevue": 11.81,
+          "element-plus": 6.388,
+          "infinite": 4.442
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "≈",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-filtered/styleMs": {
+        "values": {
+          "tanstack": 1.461,
+          "ag-grid": 3.07,
+          "primevue": 7.435999999999998,
+          "element-plus": 1.43,
+          "infinite": 20.394000000000002
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "primevue",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-filtered/taskMs": {
+        "values": {
+          "tanstack": 7216.810999999999,
+          "ag-grid": 1722.7889999999998,
+          "primevue": 3351.1259999999993,
+          "element-plus": 306.49800000000016,
+          "infinite": 1568.249
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-grouped/visibleMs": {
+        "values": {
+          "tanstack": 1781.673,
+          "infinite": 984.618
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-grouped/visibleMaxMs": {
+        "values": {
+          "tanstack": 2170.164,
+          "infinite": 1178.283
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-grouped/settledMs": {
+        "values": {
+          "tanstack": 1781.673,
+          "infinite": 984.618
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-grouped/layoutMs": {
+        "values": {
+          "tanstack": 2.165,
+          "infinite": 1.156
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-grouped/styleMs": {
+        "values": {
+          "tanstack": 0,
+          "infinite": 11.676
+        },
+        "winners": {
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-low-grouped/taskMs": {
+        "values": {
+          "tanstack": 9426.346,
+          "infinite": 5158.302000000001
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/lagMs": {
+        "values": {
+          "tanstack": 785.1149999999998,
+          "ag-grid": 94.57299999999987,
+          "primevue": 863.1580000000004,
+          "element-plus": 28.153999999999996,
+          "infinite": 503.8800000000001
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/delayP95Ms": {
+        "values": {
+          "tanstack": 591.9400000000838,
+          "ag-grid": 109.79999999972063,
+          "primevue": 771.2149999997346,
+          "element-plus": 19.144999999995377,
+          "infinite": 330.8100000002655
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/fps": {
+        "values": {
+          "tanstack": 1.6788681910090313,
+          "ag-grid": 12.221251583263141,
+          "primevue": 1.042205139321983,
+          "element-plus": 56.126269638581746,
+          "infinite": 3.1222958687565234
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "fps",
+        "better": "higher"
+      },
+      "1m/updates-high/p95GapMs": {
+        "values": {
+          "tanstack": 1014.2518000000001,
+          "ag-grid": 139.02439999999996,
+          "primevue": 1521.3779999999997,
+          "element-plus": 30.2945,
+          "infinite": 441.2487
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/maxGapMs": {
+        "values": {
+          "tanstack": 1184.965,
+          "ag-grid": 238.77,
+          "primevue": 1703.907,
+          "element-plus": 165.625,
+          "infinite": 450.272
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/blockingMs": {
+        "values": {
+          "tanstack": 4314.249000000001,
+          "ag-grid": 1533.7530000000004,
+          "primevue": 4542.778,
+          "element-plus": 113.779,
+          "infinite": 3711.433
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/layoutMs": {
+        "values": {
+          "tanstack": 5.98,
+          "ag-grid": 28.031999999999996,
+          "primevue": 9.992999999999999,
+          "element-plus": 174.915,
+          "infinite": 5.734999999999999
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/styleMs": {
+        "values": {
+          "tanstack": 0,
+          "ag-grid": 13.297,
+          "primevue": 0,
+          "element-plus": 28.413999999999994,
+          "infinite": 49.779
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "primevue",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high/taskMs": {
+        "values": {
+          "tanstack": 4781.735000000001,
+          "ag-grid": 4073.8630000000003,
+          "primevue": 4859.567999999999,
+          "element-plus": 2906.57,
+          "infinite": 4603.9310000000005
+        },
+        "winners": {
+          "tanstack": "≈",
+          "ag-grid": "ag-grid",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/lagMs": {
+        "values": {
+          "tanstack": 5397.624,
+          "ag-grid": 5652.842000000001,
+          "primevue": 16145.595000000001,
+          "element-plus": 1203.0150000000003,
+          "infinite": 847.2659999999996
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/delayP95Ms": {
+        "values": {
+          "tanstack": 4437.899999999441,
+          "ag-grid": 4468.5,
+          "primevue": 9838.400000000373,
+          "element-plus": 746.6999999996275,
+          "infinite": 639.7300000003539
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/fps": {
+        "values": {
+          "tanstack": 0.10663681973173589,
+          "ag-grid": 0.10381152312059098,
+          "primevue": 0.04968797195809615,
+          "element-plus": 1.1290124396472287,
+          "infinite": 1.7362463785698583
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "fps",
+        "better": "higher"
+      },
+      "1m/updates-high-sorted/p95GapMs": {
+        "values": {
+          "tanstack": 9377.624,
+          "ag-grid": 9632.842,
+          "primevue": 20125.595,
+          "element-plus": 1437.439,
+          "infinite": 758.8257500000001
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/maxGapMs": {
+        "values": {
+          "tanstack": 9377.624,
+          "ag-grid": 9632.842,
+          "primevue": 20125.595,
+          "element-plus": 1664.482,
+          "infinite": 775.961
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/blockingMs": {
+        "values": {
+          "tanstack": 9277.612,
+          "ag-grid": 9532.829,
+          "primevue": 20025.578999999998,
+          "element-plus": 4882.598,
+          "infinite": 4277.328
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/layoutMs": {
+        "values": {
+          "tanstack": 2.720000000000001,
+          "ag-grid": 6.867,
+          "primevue": 8.560000000000002,
+          "element-plus": 17.576,
+          "infinite": 15.275999999999998
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "primevue",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/styleMs": {
+        "values": {
+          "tanstack": 2.145,
+          "ag-grid": 0.029000000000001247,
+          "primevue": 5.289000000000001,
+          "element-plus": 13.311,
+          "infinite": 34.95
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "primevue",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-sorted/taskMs": {
+        "values": {
+          "tanstack": 9378.825,
+          "ag-grid": 9634.04,
+          "primevue": 20154.388,
+          "element-plus": 5297.871,
+          "infinite": 4828.5289999999995
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/lagMs": {
+        "values": {
+          "tanstack": 1599.312,
+          "ag-grid": 441.7389999999996,
+          "primevue": 746.9340000000002,
+          "element-plus": 51.53200000000015,
+          "infinite": 352.6099999999997
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "≈",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/delayP95Ms": {
+        "values": {
+          "tanstack": 1542.5999999996277,
+          "ag-grid": 372.0000000000002,
+          "primevue": 651.4949999998325,
+          "element-plus": 34.94999999944122,
+          "infinite": 313.90499999928295
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/fps": {
+        "values": {
+          "tanstack": 0.5377007057500997,
+          "ag-grid": 3.1661751179796007,
+          "primevue": 1.2693217210140866,
+          "element-plus": 28.029047022323027,
+          "infinite": 3.4982917841218133
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "fps",
+        "better": "higher"
+      },
+      "1m/updates-high-filtered/p95GapMs": {
+        "values": {
+          "tanstack": 2691.2090999999996,
+          "ag-grid": 538.71985,
+          "primevue": 1286.81025,
+          "element-plus": 42.19760000000001,
+          "infinite": 421.18510000000003
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/maxGapMs": {
+        "values": {
+          "tanstack": 2800.711,
+          "ag-grid": 573.359,
+          "primevue": 1488.323,
+          "element-plus": 89.258,
+          "infinite": 442.401
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/blockingMs": {
+        "values": {
+          "tanstack": 5379.113,
+          "ag-grid": 3669.4880000000003,
+          "primevue": 4375.835999999999,
+          "element-plus": 34.754999999999995,
+          "infinite": 3420.8030000000003
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "infinite",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/layoutMs": {
+        "values": {
+          "tanstack": 2.4029999999999996,
+          "ag-grid": 11.647,
+          "primevue": 15.325999999999999,
+          "element-plus": 122.44700000000002,
+          "infinite": 10.761000000000001
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "≈",
+          "primevue": "infinite",
+          "element-plus": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/styleMs": {
+        "values": {
+          "tanstack": 1.029,
+          "ag-grid": 5.300999999999998,
+          "primevue": 9.071000000000002,
+          "element-plus": 20.712999999999997,
+          "infinite": 56.636
+        },
+        "winners": {
+          "tanstack": "tanstack",
+          "ag-grid": "ag-grid",
+          "primevue": "primevue",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-filtered/taskMs": {
+        "values": {
+          "tanstack": 5588.887,
+          "ag-grid": 4422.813,
+          "primevue": 4727.997,
+          "element-plus": 4030.077,
+          "infinite": 4333.754
+        },
+        "winners": {
+          "tanstack": "infinite",
+          "ag-grid": "≈",
+          "primevue": "infinite",
+          "element-plus": "element-plus"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/lagMs": {
+        "values": {
+          "tanstack": 3351.1949999999997,
+          "infinite": 1451.9440000000004
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/delayP95Ms": {
+        "values": {
+          "tanstack": 1884.799999999814,
+          "infinite": 1022.5849999996369
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/fps": {
+        "values": {
+          "tanstack": 0.4056686514681554,
+          "infinite": 0.920480770788506
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "fps",
+        "better": "higher"
+      },
+      "1m/updates-high-grouped/p95GapMs": {
+        "values": {
+          "tanstack": 3642.8647,
+          "infinite": 1204.1055999999999
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/maxGapMs": {
+        "values": {
+          "tanstack": 3850.08,
+          "infinite": 1245.597
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/blockingMs": {
+        "values": {
+          "tanstack": 7131.003,
+          "infinite": 5132.059
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/layoutMs": {
+        "values": {
+          "tanstack": 1.2000000000000002,
+          "infinite": 1.189
+        },
+        "winners": {
+          "tanstack": "≈"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/styleMs": {
+        "values": {
+          "tanstack": 0,
+          "infinite": 11.693999999999999
+        },
+        "winners": {
+          "tanstack": "tanstack"
+        },
+        "unit": "ms",
+        "better": "lower"
+      },
+      "1m/updates-high-grouped/taskMs": {
+        "values": {
+          "tanstack": 7332.35,
+          "infinite": 5440.197999999999
+        },
+        "winners": {
+          "tanstack": "infinite"
+        },
+        "unit": "ms",
+        "better": "lower"
+      }
+    }
+  },
+  {
+    "versions": {
       "tanstack": "9.3.1",
       "ag-grid": "37.0.0",
       "primevue": "4.5.5",
