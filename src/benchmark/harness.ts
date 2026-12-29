@@ -496,6 +496,7 @@ function createBench(
   const getExpectation = (rows: BenchRow[]): Expectation => {
     switch (controls.view) {
       case 'plain':
+      case 'value-getter':
         return {
           kind: 'rows',
           ids: rows.slice(0, VIEWPORT_ROWS).map((row) => row.id),

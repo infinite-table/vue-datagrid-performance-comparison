@@ -54,6 +54,7 @@ import {
   BENCH_SORT_DIR,
   BENCH_SORT_FIELD,
   applyBenchUpdates,
+  benchCodeValueGetter,
 } from './updates';
 import type { BenchView } from './updates';
 
@@ -84,6 +85,21 @@ const columns = columnHelper.columns(
   ),
 );
 
+const valueGetterColumns = columnHelper.columns(
+  BENCH_COLUMNS.map((c) =>
+    c.field === 'code'
+      ? columnHelper.accessor((row) => benchCodeValueGetter(row), {
+          id: 'code',
+          header: c.header,
+          size: BENCH_COLUMN_WIDTH,
+        })
+      : columnHelper.accessor(c.field, {
+          header: c.header,
+          size: BENCH_COLUMN_WIDTH,
+        }),
+  ),
+);
+
 const filteringFeatures = tableFeatures({
   ...features,
   columnFilteringFeature,
@@ -103,6 +119,7 @@ const setups: Partial<
   Record<BenchView, { features: any; columns: any; initialState?: any }>
 > = {
   plain: { features, columns },
+  'value-getter': { features, columns: valueGetterColumns },
   sorted: {
     features,
     columns,

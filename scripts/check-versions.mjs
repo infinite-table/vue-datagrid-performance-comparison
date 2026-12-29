@@ -105,10 +105,10 @@ const primevue = await resolve(
   !wantedPrimevue || wantedPrimevue === 'latest' ? PRIMEVUE_TAG : wantedPrimevue,
 );
 const elementPlus = await resolve('element-plus', process.env.ELEMENT_PLUS);
-const infinite = await resolve(
-  '@infinite-table/infinite-vue',
-  process.env.INFINITE,
-);
+const infiniteRef = (process.env.INFINITE_REF || '').trim();
+const infinite = infiniteRef
+  ? infiniteRef
+  : await resolve('@infinite-table/infinite-vue', process.env.INFINITE);
 const versions = { agGrid, tanstack, primevue, elementPlus, infinite };
 const names = Object.keys(versions);
 let run = true;
@@ -135,9 +135,9 @@ if (!(await published('ag-grid-community', agGrid))) {
 
 // only the newest versions go to results/latest on master; older ones get
 // their branch and their rows in the history table
-const newest = names.every(
-  (name) => compare(versions[name], current[name]) >= 0,
-);
+const newest =
+  !infiniteRef &&
+  names.every((name) => compare(versions[name], current[name]) >= 0);
 
 console.log(
   `installed: ${describe(current)}\n` +

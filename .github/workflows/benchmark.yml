@@ -35,6 +35,9 @@ on:
       infinite_version:
         description: '@infinite-table/infinite-vue version'
         default: latest
+      infinite_ref:
+        description: 'Build @infinite-table/infinite-vue from this infinite-table/infinite-react branch or commit (forces publish=false)'
+        default: ''
       publish:
         description: 'Commit the results (off = only upload them as an artifact)'
         type: boolean
@@ -86,6 +89,7 @@ jobs:
           PRIMEVUE: ${{ inputs.primevue_version || github.event.client_payload.primevue_version }}
           ELEMENT_PLUS: ${{ inputs.element_plus_version || github.event.client_payload.element_plus_version }}
           INFINITE: ${{ inputs.infinite_version || github.event.client_payload.infinite_version }}
+          INFINITE_REF: ${{ inputs.infinite_ref }}
           GH_TOKEN: ${{ github.token }}
 
   benchmark:
@@ -101,9 +105,10 @@ jobs:
       PRIMEVUE: ${{ needs.check.outputs.primevue }}
       ELEMENT_PLUS: ${{ needs.check.outputs.element_plus }}
       INFINITE: ${{ needs.check.outputs.infinite }}
+      INFINITE_REF: ${{ inputs.infinite_ref }}
       BRANCH: ${{ needs.check.outputs.branch }}
       TITLE: ${{ needs.check.outputs.title }}
-      PUBLISH: ${{ github.event_name != 'workflow_dispatch' || inputs.publish }}
+      PUBLISH: ${{ inputs.infinite_ref == '' && (github.event_name != 'workflow_dispatch' || inputs.publish) }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -111,17 +116,57 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Checkout infinite-react (${{ inputs.infinite_ref }})
+        if: inputs.infinite_ref != ''
+        uses: actions/checkout@v5
+        with:
+          repository: infinite-table/infinite-react
+          ref: ${{ inputs.infinite_ref }}
+          path: _infinite-react
+
+      - name: Build @infinite-table/infinite-vue from ${{ inputs.infinite_ref }}
+        if: inputs.infinite_ref != ''
+        timeout-minutes: 15
+        run: |
+          PNPM_VER=$(node -p "require('./_infinite-react/package.json').packageManager.split('@')[1]")
+          npm install -g "pnpm@$PNPM_VER"
+          pnpm --dir _infinite-react install --frozen-lockfile --ignore-scripts
+          pnpm --dir _infinite-react/source install --frozen-lockfile
+          pnpm --dir _infinite-react run build:vue
+          SHA=$(git -C _infinite-react rev-parse --short HEAD)
+          node -e "
+            const fs = require('fs');
+            const p = '_infinite-react/source/dist-vue/package.json';
+            const pkg = JSON.parse(fs.readFileSync(p, 'utf8'));
+            pkg.version = pkg.version.split('-')[0] + '-ref.' + process.argv[1];
+            fs.writeFileSync(p, JSON.stringify(pkg, null, 2) + '\n');
+          " "$SHA"
+          TGZ=$(cd _infinite-react/source/dist-vue && npm pack --silent)
+          mv "_infinite-react/source/dist-vue/$TGZ" ./infinite-local.tgz
+          rm -rf _infinite-react
+
       - name: Install
         timeout-minutes: 15
         run: |
           npm ci
-          npm install --save-exact \
-            "ag-grid-community@$AG_GRID" \
-            "ag-grid-vue3@$AG_GRID" \
-            "@tanstack/vue-table@$TANSTACK" \
-            "primevue@$PRIMEVUE" \
-            "element-plus@$ELEMENT_PLUS" \
-            "@infinite-table/infinite-vue@$INFINITE"
+          if [ -n "$INFINITE_REF" ]; then
+            npm install --save-exact \
+              "ag-grid-community@$AG_GRID" \
+              "ag-grid-vue3@$AG_GRID" \
+              "@tanstack/vue-table@$TANSTACK" \
+              "primevue@$PRIMEVUE" \
+              "element-plus@$ELEMENT_PLUS"
+            npm install --no-save ./infinite-local.tgz
+            rm -f ./infinite-local.tgz
+          else
+            npm install --save-exact \
+              "ag-grid-community@$AG_GRID" \
+              "ag-grid-vue3@$AG_GRID" \
+              "@tanstack/vue-table@$TANSTACK" \
+              "primevue@$PRIMEVUE" \
+              "element-plus@$ELEMENT_PLUS" \
+              "@infinite-table/infinite-vue@$INFINITE"
+          fi
           npx playwright install chromium
 
       # Chromium's apt packages. The runner image already has its libraries

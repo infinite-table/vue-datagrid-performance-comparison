@@ -30,6 +30,7 @@ import {
   BENCH_GROUP_FIELD,
   BENCH_SORT_DIR,
   BENCH_SORT_FIELD,
+  benchCodeValueGetter,
 } from './updates';
 
 const columns: InfiniteTablePropColumns<BenchRow> = Object.fromEntries(
@@ -42,6 +43,21 @@ const columns: InfiniteTablePropColumns<BenchRow> = Object.fromEntries(
     },
   ]),
 );
+
+const valueGetterColumns: InfiniteTablePropColumns<BenchRow> =
+  Object.fromEntries(
+    BENCH_COLUMNS.map((c) => [
+      c.field,
+      {
+        field: c.field,
+        header: c.header,
+        type: c.type === 'number' ? 'number' : 'string',
+        ...(c.field === 'code'
+          ? { valueGetter: ({ data }) => benchCodeValueGetter(data) }
+          : null),
+      },
+    ]),
+  );
 
 const CELL = '.InfiniteColumnCell:not(.InfiniteDetachedCell)';
 
@@ -165,7 +181,7 @@ defineProps<{ rowCount: number }>();
       :defaultGroupRowsState="view === 'grouped' ? collapsedGroups : undefined"
     >
       <InfiniteTable
-        :columns="columns"
+        :columns="view === 'value-getter' ? valueGetterColumns : columns"
         :rowHeight="BENCH_ROW_HEIGHT"
         :columnHeaderHeight="BENCH_HEADER_HEIGHT"
         :columnDefaultWidth="BENCH_COLUMN_WIDTH"
