@@ -13,6 +13,8 @@
     "benchmark:build": "vite build",
     "benchmark:run": "playwright test",
     "benchmark:serve": "vite preview",
+    "use:infinite-ref": "node scripts/use-infinite-ref.mjs",
+    "compare": "node scripts/compare-results.mjs",
     "results": "node --no-warnings scripts/update-results.ts",
     "typecheck": "vue-tsc --noEmit"
   },
